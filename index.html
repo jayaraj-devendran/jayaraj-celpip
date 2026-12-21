@@ -50,6 +50,12 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:14px;
 .tpl-banner p{color:#ffe3e8}.tpl-banner button{background:#fff;color:var(--red2);border-color:#fff}
 .tpl-banner .pill{background:#fff;color:#7a0a1e}
 @media(max-width:700px){.tpl-fields{grid-template-columns:1fr}}
+.deep h4{font-family:"Libre Franklin",system-ui,sans-serif;margin:18px 0 8px;font-size:1.05rem}
+.deep table{font-size:.96rem;margin:6px 0 14px}.deep td:first-child{font-weight:700;width:32%}
+.deep ol,.deep ul{margin:6px 0 14px;padding-left:22px}.deep li{margin:5px 0}
+.deep .ask{background:var(--soft);border-radius:12px;padding:14px 16px}
+@media(max-width:700px){.deep table,.deep tbody,.deep tr,.deep td{display:block;width:100%}.deep thead{display:none}.deep tr{border-bottom:1px solid var(--line);padding:6px 0}.deep td{border:0;padding:4px 10px}.deep td:first-child{width:auto}.deep td:before{content:attr(data-h);display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+
 @media print{aside,.jump,button,input[type=search]{display:none!important}.layout{grid-template-columns:1fr}main{max-width:none}.card{box-shadow:none;break-inside:avoid}}
 .vocab{cursor:pointer}.vocab .back{display:none}.vocab.flipped .front{display:none}.vocab.flipped .back{display:block}
 .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0}.check input{width:22px;height:22px;min-height:22px;margin-top:2px;flex:none}
@@ -468,7 +474,7 @@ e:`Task 7 example — C: “In my opinion, children should learn a second langua
 A: direct opinion stated. S: First, young children learn pronunciation easily — my niece… Also, it helps them understand other cultures…
 T: “Overall, starting early gives children skills they will use for life.”`,
 x:"DO: keep talking until the timer ends — add an example, never stop early. AVOID: memorising whole answers; examiners reward natural, organised speech."},
-{g:"speaking",id:"speak-1",t:"Speaking Task 1 — Giving Advice",m:"Prep 30s · Speak 90s",p:"Sound like a helpful friend: show you understand, give two or three practical suggestions, and encourage them.",
+{g:"speaking",id:"speak-1",t:"Speaking Task 1 — Giving Advice",m:"Prep 30s · Speak 90s",p:"Task 1 of 8 · Prep 30 sec · Speak 90 sec. A friend, family member or colleague needs advice — give at least two practical, supportive suggestions, like a genuinely helpful friend.",
 b:`TASK 1 SCAFFOLD — GIVING ADVICE
 “Hi [name], I heard about [situation]. I understand how you feel.”
 “If I were you, I would [suggestion 1]. For example, …”
@@ -565,6 +571,202 @@ f:["Surprise opening line","Place + unusual thing","Three vivid details","People
 e:`“Hi Sara, you won't believe what I'm looking at right now! I'm outside my house, and there is a goat standing on my porch wearing a red scarf. It is chewing my welcome mat and staring at me like it owns the place. My neighbours are laughing and taking photos. I feel surprised but also amused. I think it escaped from a nearby farm. I have to go — I'll send you a photo!”`,
 x:"DO: sound natural and amused — this task tests descriptive vocabulary. AVOID: a flat list with no reaction. Vocab: You won't believe… · Right in front of me… · It looks like… · I have to go…"}];
 
+/* Detailed depth for every template: overview, method, phrases, prep, sample, assessment, dos/don'ts, timing */
+const ASSESS={
+speaking:[["Task Fulfillment","Relevance, completeness, tone and length","Answers the exact prompt, covers every required point, matches the tone, and fills the speaking time without rambling"],
+["Content & Coherence","Number and quality of ideas, organisation, examples, transitions","Two or three developed ideas with reasons/examples, logical order, clear linking words (first, in addition, finally)"],
+["Vocabulary","Word choice, range, precision, natural phrases","Topic-specific words used accurately, little repetition, natural collocations and some idiomatic phrasing"],
+["Listenability","Rhythm, pronunciation, intonation, grammar range, sentence structure","Natural pace, clear stress/intonation, mixed tenses and sentence types, few fillers or long pauses"]],
+listening:[["Main idea","Grasping purpose and overall message","Can state who is speaking, why, and the outcome after one listen"],
+["Specific details","Numbers, times, names, conditions","Catches exact figures and notices corrections instead of the first version mentioned"],
+["Inference & attitude","Implied meaning, opinions, agreement","Distinguishes facts from opinions and tracks who agrees with whom"],
+["Note efficiency","Abbreviations, layout, speed","Same box layout every time; keywords only, so nothing is missed while writing"]],
+reading:[["Main idea","Purpose and paragraph-level meaning","Labels each paragraph in a few words before answering"],
+["Specific details","Scanning for exact information","Finds the right line fast and checks conditions, dates and numbers"],
+["Inference & viewpoint","Implied meaning and who believes what","Matches statements to the correct person/paragraph and rejects unstated ideas"],
+["Time management","Pace, guessing, reviewing","Never leaves a blank; marks hard questions and returns with evidence"]],
+writing:[["Task Fulfillment","Answering every part, tone, length","Covers all prompt points, right tone/register, 150–200 words"],
+["Content & Coherence","Ideas, examples, paragraphing, linking","Two developed ideas with specific examples, one idea per paragraph, varied linkers"],
+["Vocabulary","Range, precision, collocation","Precise topic words, paraphrasing instead of copying the prompt, few repetitions"],
+["Grammar & mechanics","Sentence range, accuracy, punctuation","Mix of simple/complex sentences, controlled tenses/articles, clean spelling and punctuation"]]};
+const DEEP={
+"listen-toolkit":{ask:"Before every recording you get a short pause. That pause is where strong candidates win marks: they read the questions, predict the topic and decide exactly which details to listen for, instead of starting cold.",
+steps:[["Read the questions first","Underline names, numbers and question words (why, when, how much, finally)."],["Predict","Guess the setting, speakers and likely vocabulary from the questions."],["Set up your boxes","Draw the same note layout you always use for this part."],["Listen for signposts","But, however, actually, in the end and so signal corrections and decisions."]],
+phrases:[["Correction coming","Actually… / Well, the thing is…"],["Final decision","So, let's… / In the end, we decided…"],["Reason","because… / The reason is…"],["Condition","unless… / only if… / as long as…"],["Contrast","but… / however… / on the other hand…"],["Example","for example… / such as…"],["Number emphasis","exactly… / no more than… / at least…"],["Opinion","I think… / In my opinion… / I'd rather…"]],
+prep:["WHO: guess the speakers and place from the questions","KEYWORDS: underline the word each question really tests","TARGET: numbers / times / names / opinions / final decision","EXPECT: 3–4 words you think you will hear","BOXES: draw your layout before the audio starts","Do NOT plan full sentences — keywords and symbols only"],
+sample:[["Questions seen","Why can't she accept Sunday? What do they finally decide?"],["Prediction","A booking problem; expect days, times and a final arrangement."],["Keywords underlined","why — finally decide"],["While listening","Note options, cross out rejected ones, star the decision."]],
+dd:[["Start listening with no plan","Read every question in the pause first"],["Write full sentences","Keywords, abbreviations and symbols only"],["Trust the first number you hear","Listen for corrections — actually, sorry, I mean…"],["Panic after missing a detail","Let it go and catch the next signpost"],["Use a new layout every time","Same boxes until they are automatic"]],
+timing:[["0–10s of pause","Read all questions","Underline why / when / how much"],["10–20s","Predict topic + speakers","Write WHO + WHERE at the top"],["20–30s","Draw boxes, list targets","□ numbers □ times □ decision"],["During audio","Note keywords, star decisions","★ = final / corrected"],["After audio","Answer from notes, then check","Never leave a blank"]]},
+"listen-1":{ask:"You hear two people working through a problem — often a customer and a staff member, or two colleagues. Several solutions are suggested, most are rejected, and the questions test the problem, the reasons options fail, and the final agreement.",
+steps:[["Name the problem","Who has it, and what exactly is wrong?"],["Track every option","Write Option A, B, C as they are suggested."],["Note why options fail","The reason an option is rejected is a favourite question."],["Star the final decision","Only the agreed solution counts — mark it with ★."]],
+phrases:[["Problem stated","I'm calling about… / The trouble is…"],["Option offered","I can… / We could… / How about…?"],["Option rejected","That won't work because… / Unfortunately…"],["Condition","only if… / as long as…"],["Agreement","That works for me. / Perfect, let's do that."],["Next action","I'll email you… / Please bring…"],["Apology / empathy","I'm sorry about that. / I understand."],["Deadline","by Friday / before the 28th / within two weeks"]],
+prep:["WHO + WHERE: speakers and setting","PROBLEM: one-line summary box ready","OPTIONS: three empty rows labelled A / B / C","WHY NOT: space beside each option","★ DECISION: a starred box at the bottom","DETAILS: days, times, prices, names"],
+sample:[["Problem","Saturday cooking class moved to Sunday; family cannot do Sundays."],["Option A rejected","Wednesday evening — clashes with piano lessons."],["Option B rejected","Friday class is ages 12+; daughter is ten."],["★ Decision","Transfer to the November Saturday session; confirmation by email today."]],
+dd:[["Choose the first solution mentioned","Wait for the agreed final decision"],["Ignore why options were rejected","Those reasons are tested directly"],["Mix up the two speakers","Initial each person's suggestions"],["Miss the follow-up action","Note who does what next, and by when"],["Write the whole conversation","Problem → options → decision only"]],
+timing:[["Before audio","Read questions, draw A/B/C boxes","Underline why / finally"],["Opening","Catch speakers + problem","Problem = …"],["Middle","Log each option + objection","A ✗ piano · B ✗ age 12+"],["End","Star decision + next action","★ Nov Saturdays, email today"],["Answering","Match each question to a box","Decision questions use ★ only"]]},
+"listen-2":{ask:"An everyday conversation — at a bus stop, shop, clinic or office. It sounds easy, but it is packed with small details (times, prices, preferences) and at least one detail changes or is corrected as they talk.",
+steps:[["Set the scene","Who, where, and what does one person want?"],["Catch every number","Times, prices, dates — write them exactly."],["Watch for corrections","Actually… / No wait… means replace your earlier note."],["Confirm the final plan","What does the person actually choose or do at the end?"]],
+phrases:[["Asking for information","Excuse me, does this…? / How much is…?"],["Time limit","only until six / after that, you'd need…"],["Price","Three twenty-five / exact change / tap your card"],["Condition","expires at midnight / valid only on weekdays"],["Correction","Actually… / Sorry, I meant…"],["Comparison","cheaper than… / still better value"],["Decision","I'll just… / In that case, I'll take…"],["Thanks + close","Thanks for your help. / No problem."]],
+prep:["WHO + WHERE: two speakers, everyday place","PURPOSE: what one of them wants","NUMBERS row: times / prices / dates","★ CORRECTION space: cross out and rewrite","FINAL PLAN box at the bottom","Expect polite phrases: Excuse me… Could you…?"],
+sample:[["Scene","Passenger asks a bus driver about reaching the university."],["Details","Bus until 6:00; single $3.25; day pass $11."],["★ Correction","Day pass expires at midnight — it does not cover tomorrow."],["Final plan","He taps his card for a single fare."]],
+dd:[["Assume the first price/time is final","Listen for actually / sorry, I meant"],["Round numbers in your notes","Write $3.25, not 'about three dollars'"],["Ignore polite small talk completely","Preferences hide inside it (I'd rather…)"],["Forget the final choice","The last decision answers 'What does he do?'"],["Write words instead of figures","Digits are faster and clearer"]],
+timing:[["Before audio","Scan questions for numbers","Underline how much / when"],["Opening","Scene + purpose","Passenger → university"],["Middle","Every number, exactly","6:00 · $3.25 · $11"],["Correction point","Replace the old detail","Day pass ✗ tomorrow"],["End + answering","Final plan, then answer","Single fare"]]},
+"listen-3":{ask:"One speaker gives information — a tour, announcement, instructions or explanation. Questions test main points, exact limits and numbers, and especially exceptions introduced by unless, except, only and at least.",
+steps:[["Identify the topic","What is being explained, and to whom?"],["List main points","One short line per point, in order."],["Capture numbers/limits","How many, how long, how much, by when."],["Circle exceptions","Unless / except / only / at least — these are tested."]],
+phrases:[["Topic opener","Welcome to… / A few things before…"],["Rule","You can… / Members may…"],["Limit","up to twenty / no more than two hours"],["Exception","except… / the exception is…"],["Condition","unless someone has… / only if…"],["Requirement","need at least three people / must bring…"],["Penalty / fee","plus a five-dollar fee / will be charged"],["Reminder","And a reminder: … closes early on…"]],
+prep:["TOPIC line at the top","POINTS 1–4: numbered empty lines","NUMBERS column: limits, fees, deadlines","★ EXCEPTIONS box: unless / except / only","EXAMPLE space: what it illustrates, not the story","Listen for first / also / finally ordering"],
+sample:[["Topic","Riverside Library rules for new members."],["Main points","Borrow 20 items for 3 weeks; renew twice online; study rooms 2 hours/day."],["Numbers","DVDs/magazines 1 week; lost item = cost + $5 fee."],["★ Exceptions","No renewal if a hold exists; group rooms need 3+ people."]],
+dd:[["Write examples instead of rules","Note the rule the example proves"],["Miss exception words","Circle unless / except / only / at least"],["Confuse similar numbers","Label each: 20 items · 3 weeks · $5 fee"],["Stop listening after point 2","Later points carry equal questions"],["Guess from real-life knowledge","Answer only what the speaker said"]],
+timing:[["Before audio","Read questions, number your lines","Underline how long / except"],["Opening","Topic + first rule","Library: 20 items, 3 weeks"],["Middle","Points + numbers in order","Renew ×2 · rooms 2 hrs"],["Exceptions","Circle conditions","Unless a hold…"],["Answering","Match question → numbered line","Check the ★ box first"]]},
+"listen-4":{ask:"A short news report. You need the headline event, where and when it happened, the causes and key numbers, who supports or opposes it, and what happens next.",
+steps:[["Catch the headline","Who did what — in the first two sentences."],["Add cause + numbers","Why it happened; every statistic with its label."],["Separate sides","Supporters vs opponents, with their reasons."],["Note what is next","Compromise, deadline, or future decision."]],
+phrases:[["Headline","Council voted last night to…"],["Background","first introduced last spring / scheduled to end…"],["Evidence","A report found that… rose by 40%"],["Opposition","Some owners, however, say…"],["Petition / protest","presented a petition with 2,000 signatures"],["Compromise","keeps the lanes but restores…"],["Future step","A final decision will come after…"],["Attribution","according to… / officials say…"]],
+prep:["HEADLINE box: who + did what","WHERE + WHEN line","NUMBERS with labels: % / $ / count","FOR vs AGAINST two columns","NEXT STEP box at the bottom","Expect past tense + reported speech"],
+sample:[["Headline","Council extends downtown bike-lane pilot for one year."],["Evidence","Cycling trips up 40%; cyclist collisions down 25%."],["Opposition","Shop owners: lost parking hurt business; 2,000-signature petition."],["Next","15 side-street parking spots restored; final decision after next summer's study."]],
+dd:[["Mix up which number fits which claim","Label every statistic immediately"],["Treat opinions as facts","Note who said it: owners say…"],["Miss the compromise","But / however often introduces it"],["Forget the future step","'What happens next?' is a standard question"],["Write background detail first","Headline first, colour later"]],
+timing:[["Before audio","Predict from questions","Underline how many / why"],["First 20s","Headline: who did what","Council extends pilot"],["Middle","Numbers + both sides","↑40% trips · owners opposed"],["End","Compromise + next step","15 spots; decide next summer"],["Answering","Fact or opinion? Check speaker","Owners' claim ≠ report finding"]]},
+"listen-5":{ask:"Three people discuss an issue, usually with a host. Each person holds a position with reasons; positions may soften, and a compromise often appears at the end. Your job is attaching every opinion to the right name.",
+steps:[["Name the issue","What decision is being discussed?"],["Initial each speaker","P / M / E beside every point they make."],["View + reason pairs","Never write a view without its reason."],["Track agreement + compromise","Who agrees with whom; any new middle option."]],
+phrases:[["Host opens","Should our town…? Priya?"],["Stating a view","Downtown. / I disagree. / I'm torn."],["Giving a reason","because… / Fans can walk to…"],["Countering","But… / That would be a nightmare."],["Conceding","I like Priya's point, but…"],["Compromise","Maybe…, but smaller — five thousand seats."],["Agreement","Marcus is right about cost."],["Host closes","That's a new option on the table."]],
+prep:["ISSUE line at the top","Three rows ready for initials","VIEW | REASON two columns","AGREES WITH arrows space","★ COMPROMISE box at the bottom","Host = questions only, no opinion"],
+sample:[["Issue","New arena: downtown or near the highway?"],["Priya","Downtown — restaurants, winter life, bus hub two blocks away."],["Marcus","Highway — cheaper land, parking, less traffic chaos."],["Elena ★","Torn; suggests smaller downtown arena, 5,000 not 8,000 seats."]],
+dd:[["Credit the host with an opinion","The host only asks and summarises"],["Write views without names","Initial every single point"],["Miss a speaker changing position","Watch for I'm torn / maybe / actually"],["Confuse similar reasons","Pair each reason to its speaker"],["Ignore the final compromise","It is often the last question"]],
+timing:[["Before audio","Set up 3 initial rows","Underline who / agrees"],["Opening","Issue + first view","Priya: downtown"],["Middle","View+reason per speaker","M: highway, cost"],["Shifts","Mark concessions","Elena: torn → smaller"],["End + answering","Compromise, then match names","5,000-seat downtown option"]]},
+"listen-6":{ask:"One speaker presents viewpoints on an issue: one side, the other side, a common compromise — and finally their own position. Questions love testing whether you can tell the speaker's view from the views they merely report.",
+steps:[["State the issue","What question is being debated?"],["View A + evidence","Who holds it, and what supports it?"],["View B + evidence","The opposing side, fairly reported."],["Speaker's own view ★","Wait for In my view / I believe — usually near the end."]],
+phrases:[["Issue opener","Working from home sounds like freedom…"],["View A","For many employees, it is…"],["View B","Employers, though, worry that…"],["Compromise","a middle ground / three office days a week"],["Speaker's view ★","In my view… / The real question is…"],["Reasoning","It isn't where… — it's whether…"],["Warning","will simply leave for employers who…"],["Conclusion","One that measures presence will struggle."]],
+prep:["ISSUE line","VIEW A | evidence column","VIEW B | evidence column","COMPROMISE line","★ MY VIEW box — leave empty until the end","Listen for though / however / in my view"],
+sample:[["Issue","Should people work from home or return to the office?"],["View A","Employees: no commute, flexible hours, fewer interruptions."],["View B","Employers: teamwork suffers without face-to-face contact."],["★ Speaker","Judge results, not desk hours; trust keeps good staff."]],
+dd:[["Pick View A as the speaker's opinion","It is reported first, not endorsed"],["Stop noting after the compromise","The speaker's view comes after it"],["Miss though / however turns","They signal the side changing"],["Confuse evidence with opinion","Label: fact, claim, or speaker's belief"],["Answer from your own opinion","Only the speaker's position counts"]],
+timing:[["Before audio","Draw A / B / ★ boxes","Underline speaker / believes"],["Opening","Issue + View A","Employees: freedom"],["Middle","View B + compromise","Employers: teamwork; 3 days"],["Turn","In my view… ★","Judge results, not hours"],["Answering","Whose view is it? Check initials","Speaker ≠ View A"]]},
+"read-1":{ask:"An email (or letter) and a reply. The first text states a problem, request or invitation; the reply agrees, refuses or adds conditions. Questions test details in both texts and the action that still needs to happen.",
+steps:[["Identify the relationship","Who writes to whom — tenant/landlord, customer/company?"],["Purpose of text 1","Problem, request or invitation, in one line."],["Reply: yes / no / condition","What is agreed, refused, or made conditional?"],["Action still needed ★","Who must do what, by when?"]],
+phrases:[["Purpose opener","I am writing about… / I am writing to request…"],["Background","since Monday / for the past two weeks"],["Concern","I am concerned about… / I am worried that…"],["Availability","I can be home on… / I am available…"],["Polite request","Please let me know… / Could you please…?"],["Reply agreement","Thank you for reporting this promptly."],["Condition","If that window does not work…"],["Instruction","Please move items out of… before Thursday."]],
+prep:["FROM → TO + relationship","PURPOSE one line","DETAILS: dates / times / amounts","ASK: what the writer wants","REPLY: agreed / refused / condition","★ ACTION: who does what next"],
+sample:[["Email 1","Sarah (tenant) to Mr. Chen: kitchen tap dripping since Monday, cabinet damage risk."],["The ask","Plumber visit Thursday or Friday afternoon; she can leave work early."],["Reply","Thursday 1–3 p.m.; no charge, covered in rent; fallback Tuesday morning."],["★ Action","Sarah must empty the cabinet under the sink before Thursday."]],
+dd:[["Answer from email 1 only","The reply often changes the plan"],["Miss dates and time windows","Circle every date, time and amount"],["Confuse sender and receiver","Label FROM → TO before reading on"],["Ignore conditions","If… / unless… decides several answers"],["Skip the final instruction","'What must she do?' is a favourite question"]],
+timing:[["0–2 min","Skim both texts: who, why","FROM Sarah → Mr. Chen"],["2–5 min","Read email 1, note problem + ask","Tap dripping; Thu/Fri?"],["5–8 min","Read reply: decision + condition","Thu 1–3, no charge"],["8–11 min","Answer; verify each in the text","★ Empty the cabinet"]]},
+"read-2":{ask:"A diagram, schedule, chart or information panel with questions. You are not meant to read everything: read the question, find the correct row and column, then check footnotes and conditions before answering.",
+steps:[["Read the title first","What does the panel show, and for whom?"],["Question → row + column","Locate the exact cell the question asks about."],["Check footnotes ★","Conditions and exceptions hide in small print."],["Calculate carefully","Prices and times often need simple arithmetic."]],
+phrases:[["Schedule label","Lane Swim: Mon–Fri 6:00–8:00 a.m."],["Registration note","registration required / booking essential"],["Age condition","children 4–12 / under 13 / 65+"],["Supervision rule","must be accompanied by an adult"],["Price list","Adult $6 · Child $3 · Senior $4"],["Pass / deal","Family pass: $15/day"],["Closure notice","closed for maintenance Aug 24–28"],["Exception","except on public holidays / not available…"]],
+prep:["TITLE + what it shows","ROWS: categories listed","COLUMNS: days / times / prices","★ FOOTNOTES read before answering","CALC space for totals","Never read the whole panel first"],
+sample:[["Panel","Riverside Community Pool — Summer Schedule."],["Looked up","Saturday lane swim 7:00–9:00 a.m.; Aqua Fitness Tue/Thu, registration required."],["Calculation","2 adults + 2 children = $18 separately; family pass $15 saves $3."],["★ Conditions","Under-8s need an adult in the water; closed Aug 24–28."]],
+dd:[["Read every cell before the questions","Question first, then find the cell"],["Skip the small print","Footnotes decide the tricky answers"],["Use the wrong row or column","Say the row + column aloud before choosing"],["Guess totals in your head","Write the arithmetic down"],["Ignore age/price categories","Under 13, 65+ and family rules matter"]],
+timing:[["0–1 min","Title + footnotes scan","Pool schedule; closed Aug 24–28"],["1–6 min","One question → one cell","Sat lane swim 7–9"],["6–8 min","Calculations written out","6+6+3+3 = 18 vs pass 15"],["8–9 min","Recheck conditions ★","Under 8 + adult in water"]]},
+"read-3":{ask:"A factual passage, usually 3–4 paragraphs. Questions ask for main ideas, specific details, and which paragraph supports a statement. Labelling each paragraph in three words turns matching questions into quick wins.",
+steps:[["Skim for the topic","Title/first lines: what is this about?"],["Label each paragraph","Three-word main idea in the margin."],["Match statement → paragraph","Find where it is discussed before choosing."],["Verify with keywords","The correct answer paraphrases the text, not copies it."]],
+phrases:[["Scale claim","one of the largest… on Earth"],["Evidence hedge","by some estimates… / research suggests…"],["Cause","largely because… / as a result of…"],["Contrast","however… / in contrast…"],["Example","such as… / for instance…"],["Change over time","have declined sharply / in recent decades"],["Definition","refers to… / is known as…"],["Conclusion signal","overall… / in short…"]],
+prep:["TOPIC one line","P1 / P2 / P3 / P4 three-word labels","KEY NUMBERS + names circled","CAUSE → EFFECT arrows","Statement → paragraph matching","Beware true-in-life, absent-in-text options"],
+sample:[["Topic","Canada's boreal forest."],["P1","Huge carbon store — more than oil reserves, by some estimates."],["P2","Billions of breeding birds; caribou declining as roads help wolves."],["P3","Indigenous-led protected areas: traditional knowledge + modern science."]],
+dd:[["Choose answers true in real life","Only the passage counts as evidence"],["Read every word slowly first","Skim, label paragraphs, then hunt"],["Match by copied words","Correct answers usually paraphrase"],["Ignore however / although","The turn often carries the answer"],["Leave matching questions to guesswork","Paragraph labels make them mechanical"]],
+timing:[["0–2 min","Skim + label paragraphs","P1 carbon · P2 wildlife · P3 people"],["2–7 min","Answer detail questions by scanning","Yukon → Newfoundland"],["7–9 min","Matching/inference questions","Caribou → P2, wolves"],["9–10 min","Verify keywords, no blanks","Paraphrase check"]]},
+"read-4":{ask:"Two people present opposite viewpoints on one issue, often with a short introduction or conclusion. Most questions ask who would agree with a statement — build the opinion table first and they answer themselves.",
+steps:[["Name the issue","What decision or question divides them?"],["Person A: view + reasons","Position first, then two supporting reasons."],["Person B: view + reasons","Same treatment; mark claims A or B."],["Agreement point ★","What do both accept? It is always tested."]],
+phrases:[["Viewpoint opener","Economist Dr. Park says yes."],["Claim","Congestion pricing works wherever it is tried."],["Evidence","London and Stockholm proved it years ago."],["Opposition","Small-business owner Marco Ruiz disagrees."],["Fear / consequence","they will shop at the mall instead"],["Demand","Fix transit first — then talk about charging."],["Concession","Both agree on one point: …"],["Striking detail","slower than a bicycle / 14 km/h"]],
+prep:["ISSUE one line","A: name | position | reasons","B: name | position | reasons","★ AGREEMENT box","Mark margin claims A / B / Both","Strong opinion words underlined"],
+sample:[["Issue","Should cities charge drivers to enter downtown?"],["Dr. Park (A)","Yes — traffic falls, buses speed up, revenue funds transit."],["Marco Ruiz (B)","No — customers will choose the mall; fix transit first."],["★ Agreement","Doing nothing is not an option; traffic averages 14 km/h."]],
+dd:[["Assume the writer sides with A","The writer usually stays neutral"],["Credit B's reason to A","Initial every claim in the margin"],["Miss the agreement point","Both agree… is a guaranteed question type"],["Answer from your own opinion","Only A, B or Both as written"],["Ignore job/role labels","Economist vs shop owner explains the view"]],
+timing:[["0–3 min","Read both views, build table","Park yes / Ruiz no"],["3–8 min","Who-would-agree questions","Revenue → A"],["8–11 min","Detail + inference questions","14 km/h; bus shelter wait"],["11–13 min","Agreement + final check ★","Doing nothing impossible"]]},
+"read-tracker":{ask:"A one-page tracker for any Reading part. One row per question: keyword, location, answer, confidence and the evidence keyword. If the evidence column is empty, you are guessing — mark it and return if time allows.",
+steps:[["Keyword first","Write the word the question really tests."],["Locate before answering","Paragraph, row or line where it lives."],["Answer + confidence","✓ sure or ? guess — be honest."],["Evidence keyword","The word/phrase in the text that proves it."]],
+phrases:[["Question keyword","why / finally / except / agree"],["Location note","P2 · reply · footnote · table row"],["Evidence word","'covered in her rent'"],["Confidence mark","✓ sure · ? revisit"],["Error type","vocab / scan / opinion / time"],["Redo plan","Redo Part 4 on Thursday"]],
+prep:["PART + date + time limit at the top","Rows numbered before you start","Evidence column kept wide","? marks for guesses to revisit","Blank answers target: zero","Score + one fix written at the end"],
+sample:[["Row example","Q1 · keyword revenue · Dr. Park paragraph · answer B · ✓ · 'fund better transit'"],["Guess row","Q5 · keyword agree · ? · confused A/B"],["Review","Revisit ? rows with remaining time"],["Fix noted","Label opinions in the margin first next time."]],
+dd:[["Fill the tracker after answering","Use it while answering, as evidence control"],["Leave the evidence column empty","No evidence = a guess; mark ?"],["Spend 3 minutes on one question","Mark ?, move on, return later"],["Leave blanks","A guess can score; a blank cannot"],["Track scores only","Error type is the useful data"]],
+timing:[["Before","Number rows, write time limit","Part 4 · 13 min"],["During","Keyword → locate → answer → evidence","One row per question"],["Last 2 min","Revisit ? rows, fill blanks","Zero blanks"],["After","Score + error type + redo date","4/5 · opinion mix-up"]]},
+"read-log":{ask:"Two minutes after each Reading session. Progress comes from fixing error patterns — vocabulary, scanning, opinion mix-ups, time — not from doing more passages blindly. Log it, then redo the same part after three days.",
+steps:[["Record the facts","Date, part, time taken, score."],["Name the error type","Vocabulary / scanning / opinion / time / careless."],["Capture new words","Word = meaning, with the sentence you met it in."],["Set the next fix","One strategy + a redo date."]],
+phrases:[["Session line","Part 2 diagram · 8 min · 4/5"],["Error label","careless — missed the footnote"],["New word","accompanied = with someone"],["Strategy","Read footnotes before answering."],["Redo date","Redo on Thursday"],["Trend note","Third opinion mix-up this week"]],
+prep:["DATE + part practised","TIME + score","ERROR TYPE circled honestly","NEW WORDS with meanings","ONE fix for next time","REDO date in the diary"],
+sample:[["Session","Monday, Part 2 diagram, 8 minutes, 4/5."],["Error type","Careless — missed registration footnote."],["New words","accompanied = with someone; admission = entry price."],["Next fix","Footnotes first; redo Thursday."]],
+dd:[["Log only the score","The error type drives improvement"],["Write vague fixes ('read better')","One concrete strategy per session"],["Never redo a part","Redo after 3 days locks in the fix"],["Skip logging bad sessions","Bad sessions teach the most"],["Collect words without meanings","Word = meaning + example, or it fades"]],
+timing:[["0–30s","Date, part, time, score","Part 2 · 8 min · 4/5"],["30–60s","Error type + cause","Careless: footnote"],["60–90s","New words with meanings","accompanied = with someone"],["90–120s","One fix + redo date","Footnotes first; Thu"]]},
+"write-case":{ask:"The final quality gate for both Writing tasks. CASE — Clear purpose or choice, Answer every part of the prompt, Specific examples, Edit — catches the errors that quietly cost a level.",
+steps:[["C — Clear","Purpose/choice obvious in the first two lines."],["A — Answer all","Every bullet in the prompt covered."],["S — Specific","Names, dates, numbers, real examples."],["E — Edit","Tenses, articles, plurals, 150–200 words."]],
+phrases:[["Clear purpose","I am writing to request…"],["Clear choice","In my opinion, X is the better option."],["Specific detail","on March 3 / order #4821 / 40-minute bus ride"],["Linking","First… In addition… As a result…"],["Polite request","I would appreciate it if you could…"],["Conclusion","In conclusion, … because …"],["Edit check","a/the · plural -s · past tense"],["Word count","150–200 words, no exceptions"]],
+prep:["C: purpose/choice in one sentence","A: prompt parts listed and ticked","S: examples with dates/numbers ready","E: my usual errors listed to check","Linkers planned, not repeated","Final word count recorded"],
+sample:[["C","I want a replacement jacket or a refund."],["A","Problem explained, attempts stated, solution requested."],["S","Ordered March 3, size M, zipper broke first use, emailed twice."],["E","Past tense + articles checked; 176 words."]],
+dd:[["Copy the prompt's wording","Paraphrase — copying shows no range"],["Memorised phrases in every line","Frames guide you; content must be yours"],["Finish under 150 words","Short answers cannot reach 9+"],["Add a new idea at the end","Conclude, don't expand"],["Skip the edit pass","Last 3 minutes are for CASE only"]],
+timing:[["0–3 min","Plan: CASE points listed","C/A/S noted"],["3–20 min","Write to the frame","One idea per paragraph"],["20–23 min","Add specific detail if short","Dates, numbers, examples"],["23–27 min","CASE edit pass","Tenses · articles · count"]]},
+"write-1":{ask:"You write an email of 150–200 words in about 27 minutes: explain a situation, give details, and make a clear request or offer. Tone matters — formal to a manager or company, friendly to a friend — and every part of the prompt must be answered.",
+steps:[["Subject + greeting","Specific subject line; correct greeting for the tone."],["Purpose paragraph","I am writing to… plus one background sentence."],["Details paragraph","What happened, when, with examples and consequences."],["Request + polite close","One specific request with a deadline; thank and sign off."]],
+phrases:[["Subject line","Subject: Request to reschedule Tuesday shift"],["Formal greeting","Dear Ms. Chen, / Dear Sir or Madam,"],["Friendly greeting","Hi Sarah, / Dear Uncle Tom,"],["Purpose","I am writing to request / inform you / complain about…"],["Background","Last week, I ordered… / Since Monday, …"],["Consequence","As a result, … / This has caused…"],["Request","I would appreciate it if you could… by Friday."],["Alternative offer","Alternatively, I could… / Please let me know…"],["Polite close","Thank you for your time. I look forward to your reply."],["Sign-off","Sincerely, / Best regards, / Warm wishes,"]],
+prep:["TO + tone: formal or friendly?","PURPOSE one sentence","DETAIL 1 + DETAIL 2 with dates/examples","REQUEST + deadline","SUBJECT line drafted","Prompt parts ticked: explain / detail / request"],
+sample:[["Prompt","Jacket arrived with broken zipper, smaller than the size chart."],["Purpose","I am writing to request a replacement for a jacket ordered March 3."],["Details","Size M measured smaller than 96 cm; zipper broke first use; two emails unanswered."],["Request + close","Replacement in large or full refund by March 20; thank you, I look forward to your reply."]],
+dd:[["Complain without stating a solution","Name exactly what you want, with a date"],["Use slang in a formal email","Match tone to the reader throughout"],["Copy the prompt sentences","Paraphrase in your own words"],["Write one giant paragraph","Purpose / details / request / close"],["Forget the subject line","Specific subject = instant clarity"]],
+timing:[["0–3 min","Plan: purpose, details, request","Tone decided"],["3–8 min","Subject, greeting, purpose","~30 words"],["8–18 min","Details paragraph","~70 words, examples"],["18–24 min","Request + close","~65 words"],["24–27 min","CASE edit + word count","150–200 words"]]},
+"write-2":{ask:"A survey/opinion response of 150–200 words in about 26 minutes. You choose ONE of two options (or one position) and defend it with two developed reasons. Answering the other side briefly shows CLB 9+ thinking — switching sides destroys it.",
+steps:[["Choose + state it","Opinion in sentence one; never switch."],["Reason 1 + example","Claim, specific example, benefit."],["Reason 2 + counterpoint","Second reason; although… , reply to the other side."],["Conclusion","Restate choice with both reasons summarised."]],
+phrases:[["Opinion opener","In my opinion, X is the better option, for two main reasons."],["Reason 1","First, … / First of all, …"],["Example","For example, … / For instance, …"],["Result","As a result, … / Consequently, …"],["Reason 2","Second, … / In addition, …"],["Counterpoint","Although some people may argue…, …"],["Contrast","whereas… / On the other hand, …"],["Personal evidence","In my experience, …"],["Conclusion","In conclusion, … because …"],["Strong close","For these reasons, I strongly support…"]],
+prep:["CHOICE: one side only, circled","REASON 1 + example","REASON 2 + example","OTHER SIDE point + my reply","OPENING sentence drafted","CONCLUSION sentence drafted"],
+sample:[["Choice","City should fund a library branch, not park upgrades."],["Reason 1","Serves everyone all year: language classes, job searches, winter study space."],["Reason 2 + counter","Cheaper to run than fields; although parks aid health, we already have three."],["Conclusion","Library helps more people, every season, at lower long-term cost."]],
+dd:[["Sit on the fence","Pick one side in sentence one"],["Four thin reasons","Two developed reasons score higher"],["No examples","Every reason needs a concrete case"],["Ignore the other side entirely","One although-sentence shows range"],["Repeat the opening as conclusion","Summarise reasons, add a final judgement"]],
+timing:[["0–3 min","Choose, plan 2 reasons + examples","Counterpoint noted"],["3–7 min","Opening + Reason 1","~55 words"],["7–17 min","Reason 2 + although reply","~55 words"],["17–22 min","Conclusion","~25 words"],["22–26 min","CASE edit + word count","150–200 words"]]},
+"speak-cast":{ask:"The master frame behind all 8 Speaking tasks. CAST — Clear opening, Answer directly, Support with examples, Tie up — keeps any answer organised when the timer is running and your mind goes blank.",
+steps:[["C — Clear opening","Five seconds: Well… / In my opinion… / Let me tell you about…"],["A — Answer directly","Advice, opinion, choice or story stated in one sentence."],["S — Support","First… For example… Also… In fact… — two developed points."],["T — Tie up","So that's why… / Overall… / I hope that helps. Land the ending."]],
+phrases:[["Opening","Well, … / That's a good question."],["Direct answer","In my opinion, … / If I were you, I would…"],["First point","First of all, …"],["Example","For example, … / In my experience, …"],["Second point","In addition, … / Also, …"],["Contrast","However, … / On the other hand, …"],["Thinking time","Let me think… / How can I put this…"],["Tie-up","Overall, … / So, that's why…"]],
+prep:["OPENING line ready","DIRECT answer one sentence","POINT 1 + example keyword","POINT 2 + example keyword","CLOSING line ready","Keywords only — never full sentences"],
+sample:[["C","In my opinion, children should learn a second language early."],["A","Direct opinion stated in the first sentence."],["S","First, pronunciation comes easily young; also, cultural understanding grows."],["T","Overall, starting early gives skills for life."]],
+dd:[["Memorise whole answers","Frames + keywords sound natural; scripts don't"],["Stop talking early","Add an example; use every second"],["Start with details, no answer","Direct answer first, support after"],["End mid-sentence","Always land a tie-up line"],["Fill silence with um / like","Use Let me think… instead"]],
+timing:[["Prep","CAST boxes: C · A · S1 · S2 · T","Keywords only"],["0–10s","Clear opening + direct answer","In my opinion…"],["10–45s","Support point 1 + example","First… For example…"],["45–80s","Support point 2 + example","In addition…"],["Final 10s","Tie up warmly","Overall…"]]},
+"speak-1":{ask:"Task 1 of 8 · Prep 30 seconds · Speak 90 seconds. You read a short scenario about a friend, family member or colleague who needs help with a decision or problem. Give at least two pieces of practical, supportive advice. The register is friendly but purposeful — a genuinely helpful friend, not a lecturer.",
+steps:[["1 · Opening statement","Greet the person by name, acknowledge the situation with empathy, show you understand the challenge. 1–2 sentences."],["2 · First piece of advice","Signal clearly: First of all, I would suggest… Give the advice plus the specific reason why, supported by an example or scenario."],["3 · Second piece of advice","Signal: In addition, you might also consider… Advice plus reason; add a brief personal experience if you can."],["4 · Encouragement + closing","Signal: Finally… Reassure them, express confidence, and close warmly: I hope that helps. Wishing you all the best!"]],
+phrases:[["Opening — acknowledge","Hi [Name], I understand that [situation] can be really stressful. Don't worry — I have some advice that should help!"],["Opening — empathy + offer","I know you're going through a lot right now, but I'm here to help. Let me share a couple of ideas with you."],["Opening — summary","It sounds like you're facing a tough decision here. Let me give you some advice based on what I'd consider."],["Advice 1 — direct","First of all, I would strongly recommend that you [action]. This is important because [reason]."],["Advice 1 — modal","First of all, you should definitely [action]. In my experience, [reason + brief example]."],["Advice 1 — conditional","If I were in your position, I would [action], because [reason]. For instance, [example]."],["Advice 2 — addition","In addition, you might also want to consider [action]. This will help you [specific benefit]."],["Advice 2 — modal variety","Furthermore, another thing that could really make a difference is [action], especially if [condition]."],["Advice 2 — personal link","I actually faced a similar situation and found that [action] worked really well. I'd suggest the same for you."],["IF-clause variety","If you decide to go ahead with [option], you'll likely find that [positive outcome]."],["Closing — encouragement","Finally, I want you to know that you're fully capable of handling this. Just take it one step at a time!"],["Closing — warm sign-off","I hope that helps! Wishing you all the best of luck — you've got this!"]],
+prep:["WHO: the person's name — invent one if not given, e.g. Sarah","PROBLEM: one-word summary — new job / moved city / health","ADVICE 1 keyword: e.g. Research → neighbourhood / cost","ADVICE 2 keyword: e.g. Network → meet locals / community groups","CLOSE keyword: e.g. Confident! Good luck!","Do NOT write full sentences — keywords only, or you waste the 30 seconds"],
+sample:[["Prompt","Your friend wants to start eating healthier but doesn't know where to begin. Give them advice."],["Step 1 · Opening","Hi Alex! I totally understand that changing your diet can feel overwhelming at first — but don't worry, I've got a couple of tips that should make this much easier."],["Step 2 · First of all","First of all, I would strongly recommend small, manageable changes rather than overhauling your whole diet overnight. Swap one processed snack a day for fruit or vegetables — less stressful, and much easier to stick to long-term."],["Step 3 · In addition","In addition, you might also consider meal-prepping on weekends. I started doing this myself a few months ago and it made a huge difference: healthy meals ready in the fridge mean you won't reach for junk food when tired after work."],["Step 4 · Finally + close","Finally, be patient with yourself — healthy habits take time. You've already taken the first step, and that shows real commitment. I hope that helps — wishing you all the best on your health journey!"]],
+dd:[["Give only one piece of advice","Always exactly 2 distinct pieces (3 if time allows)"],["Vague advice: try harder","Be specific: what exactly, why, and what benefit"],["Sound like a robot reading a script","Speak like a friend in a real conversation"],["Forget to close / end mid-sentence","Land encouragement + a warm sign-off"],["Never use the person's name","A name makes it personal and complete"],["No conditionals","Add If you decide to… for grammar variety"],["Stop with 30+ seconds left","Add a personal experience or third idea"]],
+timing:[["0–10s","Name the situation + empathy","Hi [Name], I understand…"],["10–25s","State advice 1 clearly","The most important thing I'd suggest is…"],["25–55s","Reasons + example for both points","This is because… For example…"],["55–75s","Advice 2 / address a concern","I know you might worry about… but…"],["75–90s","Wrap up + encourage","So overall… You've got this!"]]},
+"speak-2":{ask:"Task 2 of 8 · Prep 30 seconds · Speak 60 seconds · SEED method. Talk about a personal experience from your past. One well-told story in the past tense — when and where, what happened step by step, how you felt, and what you learned.",
+steps:[["S · Setting","One experience I will never forget is… It happened when/where, and I was with…"],["E · Events","At first… Then… After that… Finally… — three or four beats in the past tense."],["E · Emotions","I felt proud / nervous / relieved because… — name the feeling and its cause."],["D · Discovery","Looking back, I learned that… — the lesson or change the experience left you with."]],
+phrases:[["Hook","One experience I will never forget is…"],["Setting","It happened two years ago, when I was…"],["Sequence","At first… Then… After that… Finally…"],["Surprise","Suddenly… / To my surprise…"],["Feeling","I felt nervous because… / I was so proud that…"],["Detail","I'll always remember the moment when…"],["Lesson","Looking back, I learned that…"],["Close","It is an experience I would recommend to anyone."]],
+prep:["EVENT one line","WHEN + WHERE","SEQUENCE: first / then / finally keywords","FEELING + why","LESSON one line","Past-tense verbs I will need"],
+sample:[["Prompt","Talk about a time you learned something new as an adult."],["Hook + setting","One experience I will never forget is learning to swim as an adult, two years ago at a community pool."],["Sequence","At first I feared putting my face in the water; then I learned to float; finally I swam 500 metres without stopping."],["Feeling + lesson","I felt proud because I had faced a fear. Looking back, I learned it is never too late to start."]],
+dd:[["Tell three stories briefly","One story, told in detail"],["Drift into present tense","Stay in the past: went, felt, learned"],["List events with no feelings","Feelings + lesson complete the task"],["Start with long background","Hook first, setting in one line"],["Stop at 35 seconds","Add a detail, a feeling, the lesson"]],
+timing:[["0–10s","Hook + when/where","I'll never forget…"],["10–35s","Sequence: at first / then / finally","Three clear beats"],["35–50s","Feelings + key detail","I felt… because…"],["50–60s","Lesson + close","Looking back, I learned…"]]},
+"speak-3":{ask:"Task 3 of 8 · Prep 30 seconds · Speak 60 seconds · 6-layer method. Describe a scene in a picture so a listener can see it: overall impression, foreground and background, left and right, people and their actions, and the atmosphere.",
+steps:[["Layer 1 · Overall impression","This scene shows [place]… It looks busy / peaceful / cheerful."],["Layer 2 · Foreground","Closest to the viewer: main people and objects, with detail."],["Layer 3 · Background","Farther away: buildings, landscape, sky, smaller figures."],["Layer 4 · Left / right / middle","Sweep across the picture so nothing major is missed."],["Layer 5 · Actions","People are verb-ing… — present continuous for every activity."],["Layer 6 · Atmosphere","The atmosphere seems… because… — mood plus evidence."]],
+phrases:[["Opener","This scene shows… / In this picture, I can see…"],["Impression","It looks lively / peaceful / crowded."],["Foreground","In the foreground, a woman is choosing…"],["Background","In the background, there are rows of…"],["Position","On the left… On the right… In the middle…"],["Actions","is playing… are eating… is carrying…"],["Appearance","wearing a red jacket / holding a basket"],["Atmosphere","The atmosphere seems cheerful because…"]],
+prep:["PLACE + overall impression","FOREGROUND 2 details","BACKGROUND 2 details","LEFT / RIGHT / MIDDLE","ACTIONS: verb-ing list","ATMOSPHERE + why"],
+sample:[["Prompt","Describe a busy farmers' market on a Saturday morning."],["Impression","This scene shows a farmers' market, and it looks lively and colourful."],["Foreground/background","In the foreground a woman is choosing tomatoes; in the background are rows of tents."],["Sides + atmosphere","On the left a musician is playing guitar; on the right children are eating ice cream. The atmosphere seems cheerful because everyone is smiling and chatting."]],
+dd:[["Invent a story about the people","Describe only what you can see"],["Use past tense","Present continuous: is/are + verb-ing"],["Jump around randomly","Foreground → background → left → right"],["Name objects, no actions","Actions bring the scene to life"],["Forget the atmosphere","End with mood + because…"]],
+timing:[["0–10s","Place + overall impression","This scene shows…"],["10–30s","Foreground, then background","In the foreground…"],["30–50s","Left / right + actions","On the left… is playing…"],["50–60s","Atmosphere + close","It seems cheerful because…"]]},
+"speak-4":{ask:"Task 4 of 8 · Prep 30 seconds · Speak 60 seconds. The same scene as Task 3 continues: predict what will happen next. Mix will, probably, might and if-sentences, and give reasons for each prediction.",
+steps:[["1 · Main prediction","In the next few minutes/hour, I think… will happen."],["2 · Person predictions","She will probably… because… (evidence from the scene)"],["3 · Possibilities","He might/may… if…"],["4 · Final outcome","In the end, I believe…"]],
+phrases:[["Main prediction","In the next hour, the market will probably…"],["Probable","will probably… / is likely to…"],["Possible","might… / may… / could…"],["Reason","because she is carrying… / since the sky is…"],["Condition","If it starts to rain, people will…"],["Sequence","After that, … / Then, …"],["Certainty contrast","will definitely… whereas… might…"],["Outcome","In the end, I believe everyone will…"]],
+prep:["PREDICTION 1 (will probably)","PREDICTION 2 (might/may)","REASON from scene evidence","IF-sentence ready","FINAL outcome line","Future forms: will / might / is likely to"],
+sample:[["Prompt","The market scene continues for another hour. Predict what happens."],["Main","The market will probably become even busier as more families arrive."],["People","The woman will buy her vegetables and move to the bakery, because her basket is still empty; the musician might earn more if the crowd grows."],["If + outcome","If it rains, people will run under the tents. In the end, everyone will go home with fresh food and good memories."]],
+dd:[["Describe the present scene again","Future only: will / might / if"],["Only will, no variety","Mix probably, might, is likely to"],["Predictions with no reasons","because… ties them to the scene"],["Wild, unrelated predictions","Stay plausible from what you saw"],["One prediction stretched thin","Three predictions + outcome fills 60s"]],
+timing:[["0–10s","Main prediction","In the next hour… will probably…"],["10–35s","Two person predictions + reasons","She will… because…"],["35–50s","Might/if possibility","If…, then…"],["50–60s","Final outcome","In the end, I believe…"]]},
+"speak-5":{ask:"Task 5 of 8 · Prep 60 seconds · Speak 60 seconds. Two options are given; compare them and persuade someone to choose yours. Compare fairly on two or three criteria — cost, convenience, enjoyment — then close with a clear recommendation.",
+steps:[["1 · Options + choice","We have two options… I think we should choose…"],["2 · Criterion 1","First, in terms of cost/convenience, X is better because…"],["3 · Criterion 2","Second, X is more enjoyable/practical. For example…"],["4 · Concede + persuade","I know Y is also good, but… So let's go with X."]],
+phrases:[["Options","We can either… or…"],["Choice","I think we should choose… / I'd go with…"],["Criterion","In terms of cost / convenience / quality, …"],["Comparative","cheaper than… / more relaxing… / much better…"],["Contrast","whereas… / compared with… / on the other hand…"],["Example","For example, we can cook our own meals."],["Concession","I know the beach is fun, but…"],["Persuasive close","So let's go with the cabin. What do you think?"]],
+prep:["OPTIONS A vs B","MY CHOICE circled","CRITERION 1 comparison","CRITERION 2 comparison","OTHER option: strength + weakness","Comparatives I will use"],
+sample:[["Prompt","Beach vacation or mountain cabin? Persuade your family."],["Choice","I think we should choose the mountain cabin."],["Criteria","In terms of cost it is cheaper because we can cook; it is also more relaxing — hiking by day, fire at night."],["Concede + close","I know the beach is fun, but it will be crowded and expensive in July. So let's go with the cabin — what do you think?"]],
+dd:[["Only praise your choice","Comparison is the task — compare both"],["No clear choice until the end","State your choice in sentence two"],["One criterion only","Cost + convenience/enjoyment = two"],["Attack the other option rudely","Concede one strength, then its weakness"],["Forget comparatives","cheaper, more practical, better value"]],
+timing:[["Prep 60s","Choice + 2 criteria + concession","Keywords"],["0–10s","Options + choice","We should choose…"],["10–35s","Criterion 1 + 2 comparisons","In terms of cost…"],["35–50s","Concession + weakness","I know… but…"],["50–60s","Persuasive close","Let's go with…"]]},
+"speak-6":{ask:"Task 6 of 8 · Prep 60 seconds · Speak 60 seconds. A difficult situation: you must explain a problem to someone affected by it — a borrowed car damaged, a promise you cannot keep. Be polite, brief with excuses, and generous with solutions.",
+steps:[["1 · Greet + apologise","Hi [name], I'm calling about… I'm really sorry, but…"],["2 · Brief explanation","What happened was… (one or two sentences only)"],["3 · Empathy","I understand this is inconvenient for you because…"],["4 · Solutions + check","To fix this, I can… Or, if you prefer,… Would that work for you?"]],
+phrases:[["Opening","Hi Daniel, I'm calling about your car."],["Apology","I'm really sorry, but… / I feel terrible about this."],["Explanation","What happened was that I drove over a nail…"],["Empathy","I understand this is inconvenient, especially since…"],["Solution 1","To fix this, I can pay for a new tire today."],["Solution 2","Or, if you prefer, I can lend you my car."],["Make up for it","To make up for it, let me…"],["Check + thanks","Would either option work for you? Thank you for understanding."]],
+prep:["PERSON + topic","PROBLEM one line","EXPLANATION brief","EMPATHY line","SOLUTION 1 + SOLUTION 2","Polite phrases ready"],
+sample:[["Prompt","You borrowed a friend's car; it got a flat tire. Call and explain."],["Apology","Hi Daniel, I'm calling about your car. I'm really sorry, but it got a flat tire while I was driving home."],["Explanation + empathy","What happened was I drove over a nail near my street. I understand this is inconvenient, especially as you need the car tomorrow."],["Solutions","I can pay for a new tire today, or lend you my car until yours is repaired. Would either work for you? Thank you for understanding."]],
+dd:[["Long excuses, no solution","Explanation brief; solutions generous"],["Blame the other person","Own the problem politely"],["Offer one weak fix","Two options show real effort"],["Sound casual about their loss","Empathy sentence is essential"],["End without checking","Would that work for you?"]],
+timing:[["Prep 60s","Problem · explanation · 2 solutions","Keywords"],["0–15s","Greet, apologise, state problem","I'm really sorry, but…"],["15–30s","Brief explanation + empathy","What happened was…"],["30–55s","Solution 1 and solution 2","I can… Or, if you prefer…"],["55–60s","Check + thank","Would that work for you?"]]},
+"speak-7":{ask:"Task 7 of 8 · Prep 30 seconds · Speak 90 seconds. Express and defend an opinion on a general topic. Your longest answer: clear position, two reasons with examples, a brief answer to the other side, and a strong conclusion.",
+steps:[["1 · Opinion + roadmap","In my opinion, … I have two main reasons."],["2 · Reason 1 + example","First of all… For example… As a result…"],["3 · Reason 2 + counterpoint","Second… Some people may argue… However…"],["4 · Strong conclusion","In conclusion, I strongly believe…"]],
+phrases:[["Opinion","In my opinion, … / I strongly believe that…"],["Reason 1","First of all, …"],["Example","For example, … / In fact, …"],["Result","As a result, … / This means that…"],["Reason 2","Second, … / Another reason is…"],["Counterpoint","Some people may argue that…"],["Rebuttal","However, … / In reality, …"],["Conclusion","In conclusion, … / For these reasons, …"]],
+prep:["OPINION one sentence","REASON 1 + example keyword","REASON 2 + example keyword","OTHER SIDE point + reply","CONCLUSION line","Topic vocabulary to show range"],
+sample:[["Prompt","Should cities make public transit free?"],["Opinion","In my opinion, cities should make public transit free, for two main reasons."],["Reasons","First, it cuts traffic and pollution — when one European city made buses free, car trips fell sharply. Second, it helps low-income families reach jobs and school."],["Counter + close","Some may argue it is too expensive; however, cities save on road repairs and health care. In conclusion, free transit is an investment, not a cost."]],
+dd:[["Sit on the fence","One clear position, held to the end"],["Reasons with no examples","Every reason earns an example"],["Only one reason in 90 seconds","Two reasons + counterpoint fills the time"],["Repeat the same linker","First / in addition / however / as a result"],["Weak ending","Strong conclusion restating the opinion"]],
+timing:[["0–10s","Opinion + roadmap","In my opinion… two reasons"],["10–40s","Reason 1 + example + result","First of all…"],["40–70s","Reason 2 + example","Second…"],["70–82s","Counterpoint + rebuttal","Some may argue… However…"],["82–90s","Strong conclusion","In conclusion, I strongly believe…"]]},
+"speak-8":{ask:"Task 8 of 8 · Prep 30 seconds · Speak 60 seconds · sensory description. You see something unusual — use sight, sound and movement words so your friend can picture it. and call a friend to describe it. Sound natural and amused: surprise opening, vivid details, your reaction, and a guess about what is happening.",
+steps:[["1 · Surprise opening","Hi [name], you won't believe what I'm looking at right now!"],["2 · Place + unusual thing","I'm at… and there is…"],["3 · Vivid details + reaction","Clothes, actions, objects; people around are… I feel…"],["4 · Guess + sign-off","I think maybe… I have to go — I'll send you a photo!"]],
+phrases:[["Surprise opener","You won't believe what I'm looking at!"],["Scene","Right in front of me, there is…"],["Details","wearing a red scarf / carrying a birthday cake"],["Actions","is chewing… / is riding a unicycle…"],["Reactions","People are laughing and taking photos."],["My feeling","I feel surprised but also amused because…"],["Guess","I think it escaped from… / Maybe it's for a film."],["Sign-off","I have to go — I'll send you a photo!"]],
+prep:["UNUSUAL thing one line","3 VIVID details","PEOPLE'S reaction","MY feeling","MY GUESS what is happening","Descriptive adjectives ready"],
+sample:[["Prompt","A goat on your porch wearing a scarf. Call a friend."],["Opener","Hi Sara, you won't believe what I'm looking at right now!"],["Details","There is a goat on my porch wearing a red scarf, chewing my welcome mat and staring at me like it owns the place."],["Reaction + guess","My neighbours are laughing and taking photos. I think it escaped from a nearby farm. I have to go — I'll send you a photo!"]],
+dd:[["Flat list, no emotion","Reaction and humour are the point"],["Describe a normal scene calmly","Open with surprise: You won't believe…"],["No guess about the cause","Maybe… / I think… completes the call"],["Past tense throughout","Present: is wearing, is chewing"],["Forget the friend","Talk to them: Hi Sara… I'll send a photo"]],
+timing:[["0–10s","Surprise opening + place","You won't believe…"],["10–35s","Unusual thing + 3 vivid details","wearing… chewing…"],["35–50s","Reactions + my feeling","Everyone is laughing…"],["50–60s","Guess + sign-off","I think… I'll send a photo!"]]}
+};
+
 const LEVELS=[
 [12,"Advanced proficiency","Understands complex, abstract and idiomatic language; writes and speaks with precision and nuance."],
 [11,"Advanced","Handles demanding academic/workplace English with only occasional minor errors."],
@@ -581,7 +783,7 @@ function record(skill,label,pct){state.scores.push({skill,label,pct});state.done
 function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null}
 
 /* ---------- navigation ---------- */
-const NAV=[["dashboard","🏠 Dashboard"],["templates","🗒️ Templates — All Formats"],["listening","🎧 Listening"],["reading","📖 Reading"],["writing","✍️ Writing"],["speaking","🎙️ Speaking"],["mock","🧪 Mock Tests"],["levels","📊 Level Descriptors"],["progress","📈 Progress"]];
+const NAV=[["dashboard","🏠 Dashboard"],["templates","🗒️ Templates — All Formats"],["listening","🎧 Listening"],["reading","📖 Reading"],["writing","✍️ Writing"],["speaking","🎙️ Speaking"],["master","🎙️ Speaking Master Guide"],["printable","🖨️ Printable Prep — Speaking 1–8"],["mock","🧪 Mock Tests"],["levels","📊 Level Descriptors"],["progress","📈 Progress"]];
 $("#nav").innerHTML=NAV.map(([id,label])=>`<button data-view="${id}">${label}</button>`).join("");
 function show(id){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
  $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
@@ -651,9 +853,9 @@ M.innerHTML=`<section class="view" id="view-dashboard">
  <p>Listening, Reading, Writing and Speaking in the real CELPIP format — original questions, exam timers, audio, recording and instant feedback. No login, nothing to install.</p>
  <div class="row"><button class="primary" data-go="templates">🗒️ Open all templates</button><button data-go="listening">Start Listening</button><button data-go="mock">Take a mock test</button></div></div>
  <div class="tpl-banner mt"><h2>🗒️ Templates for every format</h2>
- <p>One ready-to-use template for <strong>every</strong> CELPIP format — fill it in, copy it, download it to print, and study the filled example before you practise.</p>
+ <p>One detailed template for <strong>every</strong> CELPIP format — method, phrases by function, prep strategy, sample walkthrough, assessment framework, dos &amp; don’ts and timing scaffold. Fill it in, copy it, or download it to print.</p>
  <p><span class="pill">🎧 Listening · 6 parts + toolkit</span><span class="pill">📖 Reading · 4 parts + trackers</span><span class="pill">✍️ Writing · 2 golden templates</span><span class="pill">🎙️ Speaking · 8 tasks + CAST</span></p>
- <div class="row"><button data-go="templates" data-anchor="tpl-group-listening">Listening templates</button><button data-go="templates" data-anchor="tpl-group-reading">Reading templates</button><button data-go="templates" data-anchor="tpl-group-writing">Writing templates</button><button data-go="templates" data-anchor="tpl-group-speaking">Speaking templates</button></div></div>
+ <div class="row"><button data-go="templates" data-anchor="tpl-group-listening">Listening templates</button><button data-go="templates" data-anchor="tpl-group-reading">Reading templates</button><button data-go="templates" data-anchor="tpl-group-writing">Writing templates</button><button data-go="templates" data-anchor="tpl-group-speaking">Speaking templates</button><button data-go="master">🎙️ Speaking Master Guide</button><button data-go="printable">🖨️ Printable prep — all 8 parts</button></div></div>
  <div class="grid g4 mt">
   <div class="card"><div class="stat" id="d-done">0</div><p>practice sets completed this session</p></div>
   <div class="card"><div class="stat" id="d-avg">—</div><p>average quiz score</p></div>
@@ -790,22 +992,55 @@ function showTranscript(n,text){const box=$("#transcript-"+n);if(!text.trim())re
 
 /* Templates for every format + vocabulary */
 const NL=String.fromCharCode(10);
+function deepTable(head,rows){
+ return '<table><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'
+ +rows.map(function(r){return '<tr>'+r.map(function(c,j){return '<td data-h="'+esc(head[j]||"")+'">'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")
+ +'</tbody></table>';
+}
+function deepHTML(t){
+ const d=DEEP[t.id]; if(!d)return "";
+ return '<div class="deep">'
+ +'<h4>What you are asked to do</h4><p class="ask">'+esc(d.ask)+'</p>'
+ +'<h4>Step-by-step method</h4><ol>'+d.steps.map(function(st){return '<li><strong>'+esc(st[0])+' — </strong>'+esc(st[1])+'</li>'}).join("")+'</ol>'
+ +'<h4>Phrases &amp; templates by function</h4>'+deepTable(["Function / step","Example phrase or template"],d.phrases)
+ +'<h4>Prep-notes strategy</h4><ul>'+d.prep.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'
+ +'<h4>Sample walkthrough</h4>'+deepTable(["Step","What it looks / sounds like"],d.sample)
+ +'<h4>Assessment framework — what 10+ looks like</h4>'+deepTable(["Criterion","What it measures","What 10+ looks like"],ASSESS[t.g])
+ +'<h4>Dos &amp; don\u2019ts</h4>'+deepTable(["\u274c Don\u2019t — common mistakes","\u2705 Do — 10+ best practice"],d.dd)
+ +'<h4>Timing scaffold</h4>'+deepTable(["Time","What to do / say","Model phrase / note"],d.timing)
+ +'<h4>Blank template — copy this layout</h4></div>';
+}
+function deepText(t){
+ const d=DEEP[t.id]; if(!d)return "";
+ function rows(title,rs){return NL+title+NL+rs.map(function(r){return r.join(" | ")}).join(NL)+NL}
+ return NL+"WHAT YOU ARE ASKED TO DO"+NL+d.ask+NL
+ +NL+"STEP-BY-STEP METHOD"+NL+d.steps.map(function(st,i){return (i+1)+". "+st[0]+" — "+st[1]}).join(NL)+NL
+ +rows("PHRASES & TEMPLATES BY FUNCTION",d.phrases)
+ +NL+"PREP-NOTES STRATEGY"+NL+d.prep.map(function(x){return "- "+x}).join(NL)+NL
+ +rows("SAMPLE WALKTHROUGH",d.sample)
+ +rows("ASSESSMENT FRAMEWORK — WHAT 10+ LOOKS LIKE",ASSESS[t.g])
+ +rows("DOS & DON'TS (Don't | Do)",d.dd)
+ +rows("TIMING SCAFFOLD",d.timing);
+}
 function tplCard(t,i){
- return '<div class="card mt tpl-card" id="tpl-'+t.id+'" data-search="'+esc((t.t+" "+t.m+" "+t.p).toLowerCase())+'">'
+ const d=DEEP[t.id];
+ const search=(t.t+" "+t.m+" "+t.p+" "+(d?d.ask+" "+d.phrases.map(function(x){return x.join(" ")}).join(" "):"")).toLowerCase();
+ return '<div class="card mt tpl-card" id="tpl-'+t.id+'" data-search="'+esc(search)+'">'
  +'<div class="row between"><h3>'+esc(t.t)+'</h3><span class="pill red">'+esc(t.m)+'</span></div>'
  +'<p>'+esc(t.p)+'</p>'
+ +deepHTML(t)
  +'<div class="template">'+esc(t.b)+'</div>'
- +'<h3 class="mt">✏️ Fill it in</h3><div class="tpl-fields">'
- +t.f.map(function(f,j){return '<label>'+esc(f)+'<textarea rows="2" data-tpl-field="'+i+'" data-field-label="'+esc(f)+'" placeholder="Type here…"></textarea></label>'}).join("")
+ +'<h3 class="mt">\u270f\ufe0f Fill it in</h3><div class="tpl-fields">'
+ +t.f.map(function(f,j){return '<label>'+esc(f)+'<textarea rows="2" data-tpl-field="'+i+'" data-field-label="'+esc(f)+'" placeholder="Type here\u2026"></textarea></label>'}).join("")
  +'</div>'
  +'<div class="row mt"><button class="primary" onclick="copyTpl('+i+',this)">Copy my filled template</button>'
  +'<button onclick="copyTplBlank('+i+',this)">Copy blank template</button>'
  +'<button onclick="downloadTpl('+i+')">Download template (.txt)</button></div>'
- +'<details><summary>✅ See a filled example</summary><div class="template example">'+esc(t.e)+'</div></details>'
+ +'<details><summary>\u2705 See a filled example</summary><div class="template example">'+esc(t.e)+'</div></details>'
  +'<p class="small">'+esc(t.x)+'</p></div>';
 }
 let tplHTML='<section class="view" id="view-templates">'
- +sectionHead("Templates · every CELPIP format","🗒️ Templates for every format","A template for each and every format: Listening Parts 1–6, Reading Parts 1–4, both Writing tasks, and Speaking Tasks 1–8 — plus toolkits, trackers and logs. Fill in the fields, copy or download to print, and study the filled example on every card.")
+ +sectionHead("Templates · every CELPIP format","🗒️ Templates for every format","Every template at full depth — what you are asked to do, a step-by-step method, phrases by function, prep-notes strategy, a sample walkthrough, the assessment framework, dos &amp; don’ts and a timing scaffold — for Listening Parts 1–6, Reading Parts 1–4, both Writing tasks and Speaking Tasks 1–8, plus toolkits, trackers and logs. Fill in the fields, copy or download the whole detailed template to print.")
  +'<div class="jump">'+TPL_GROUPS.map(function(g){return '<button data-go="templates" data-anchor="tpl-group-'+g[0]+'">'+esc(g[1].split(" — ")[0])+'</button>'}).join("")
  +'<button data-go="templates" data-anchor="tpl-vocab">Vocabulary</button></div>'
  +'<input id="tplSearch" type="search" placeholder="Filter templates — try: email, advice, diagram, opinion…" aria-label="Filter templates">';
@@ -819,7 +1054,7 @@ tplHTML+='<h2 class="mt" id="tpl-vocab" style="scroll-margin-top:18px">Vocabular
  +'<div class="grid g3 mt" id="vocabGrid"></div></section>';
 M.insertAdjacentHTML("beforeend",tplHTML);
 function tplText(i,filled){
- const t=ALL_TEMPLATES[i];let out=t.t+NL+t.m+NL+NL+t.b+NL;
+ const t=ALL_TEMPLATES[i];let out=t.t+NL+t.m+NL+deepText(t)+NL+"BLANK TEMPLATE"+NL+t.b+NL;
  if(filled){
   const fields=document.querySelectorAll('[data-tpl-field="'+i+'"]');
   let any=false;let lines=[];
@@ -853,6 +1088,152 @@ function renderVocab(filter=""){const f=filter.toLowerCase();
    <div class="front"><h3>${esc(v[0])}</h3><span class="pill">${esc(v[1])}</span><p class="small">Tap to reveal meaning</p></div>
    <div class="back"><h3>${esc(v[0])}</h3><p><strong>${esc(v[2])}</strong></p><p>“${esc(v[3])}”</p></div></div>`).join("")||"<p>No words match.</p>"}
 renderVocab();$("#vocabSearch").addEventListener("input",e=>renderVocab(e.target.value));
+
+
+/* ---------- Speaking Master Guide + Printable Prep Template ---------- */
+const SPK_META=[
+[1,"Giving Advice","30 sec","90 sec","Advise a person with a problem","Opening → Advice 1 → Advice 2 → Encouragement","First of all, I would recommend… · If I were you…","Only one suggestion; vague advice"],
+[2,"Personal Experience","30 sec","60 sec","Tell one past story (SEED)","Setting → Events → Emotions → Discovery/lesson","I'll never forget… · At first… Finally… · Looking back…","Present-tense drift; no feeling/lesson"],
+[3,"Describing a Scene","30 sec","60 sec","Describe a picture (6 layers)","Impression → Foreground → Background → Left/right → Actions → Atmosphere","In the foreground… · is/are + verb-ing","Inventing a story; random order"],
+[4,"Making Predictions","30 sec","60 sec","Predict what happens next","Main prediction → People → Might/if → Outcome","will probably… · might… · If…, then…","Re-describing the present; no evidence"],
+[5,"Comparing & Persuading","60 sec","60 sec","Compare two options, persuade","Choice → Criterion 1 → Criterion 2 → Concede → Close","In terms of… · cheaper/more practical · whereas…","No comparison; choice stated too late"],
+[6,"Difficult Situation","60 sec","60 sec","Explain a problem, offer solutions","Apologise → Explain → Empathise → 2 solutions → Check","I'm really sorry, but… · Would that work for you?","Long excuses; no solution"],
+[7,"Expressing Opinions","30 sec","90 sec","Defend an opinion","Opinion → Reason 1 → Reason 2 → Counter-rebut → Conclusion","In my opinion… · Some may argue… However…","Fence-sitting; reasons without examples"],
+[8,"Unusual Situation","30 sec","60 sec","Describe something strange to a friend","Surprise → Details (sensory) → Reaction → Guess → Sign-off","You won't believe… · It looks/sounds like…","Flat list; no reaction or guess"]];
+function spkTpl(n){return ALL_TEMPLATES.find(function(t){return t.id==="speak-"+n})}
+let masterHTML='<section class="view" id="view-master">'
+ +sectionHead("Speaking · master guide","🎙️ Speaking Master Guide","All 8 tasks in one place: prep and speaking times, the four assessment criteria, the 10+ formula, a detailed guide to every task, consolidation and scoring tables, universal hacks and resources. Target: level 10+ in Speaking.")
+ +'<div class="jump">'+SPK_META.map(function(m){return '<button data-go="master" data-anchor="master-t'+m[0]+'">T'+m[0]+' '+esc(m[1])+'</button>'}).join("")
+ +'<button data-go="printable">🖨️ Printable prep template</button></div>'
+ +'<div class="card deep"><h3>All 8 tasks at a glance</h3>'
+ +deepTable(["Task","Prep","Speak","Your job"],SPK_META.map(function(m){return ["T"+m[0]+" · "+m[1],m[2],m[3],m[4]]}))
+ +'<p class="small">Total speaking section: about 15–20 minutes. Tasks 1 and 7 are the long answers (90 seconds); Tasks 5 and 6 give you double prep time (60 seconds) because you must compare options or plan solutions.</p></div>'
+ +'<div class="card mt deep"><h3>Assessment — the 4 criteria</h3>'
+ +deepTable(["Criterion","What it measures","What 10+ looks like"],ASSESS.speaking)+'</div>'
+ +'<div class="card mt deep"><h3>The 10+ formula</h3>'
+ +'<p class="ask"><strong>10+ = Clear structure + Specific examples + Precise vocabulary + Grammar variety + Fluent delivery, for the full speaking time.</strong></p>'
+ +'<ol><li><strong>Structure you can hear —</strong> signposts (first of all, in addition, however, finally) so the rater never has to guess where you are.</li>'
+ +'<li><strong>Two developed points —</strong> each with a reason and a concrete example, never four thin points.</li>'
+ +'<li><strong>Precise words —</strong> topic vocabulary and natural collocations instead of repeating good / thing / very.</li>'
+ +'<li><strong>Grammar variety —</strong> mix past, present and future; add a conditional (If you decide to…), a comparative and a relative clause.</li>'
+ +'<li><strong>Full time, natural pace —</strong> finish with a closing line as the timer ends; no long silences, no rushing.</li></ol></div>'
+ +SPK_META.map(function(m){const t=spkTpl(m[0]);
+   return '<div class="card mt tpl-card" id="master-t'+m[0]+'">'
+   +'<div class="row between"><h3>T'+m[0]+' · '+esc(m[1])+'</h3><span class="pill red">Prep '+m[2]+' · Speak '+m[3]+'</span></div>'
+   +deepHTML(t)
+   +'<div class="template">'+esc(t.b)+'</div>'
+   +'<details><summary>✅ See a filled example</summary><div class="template example">'+esc(t.e)+'</div></details>'
+   +'<p class="small">'+esc(t.x)+'</p>'
+   +'<div class="row"><button data-go="templates" data-anchor="tpl-speak-'+m[0]+'">✏️ Fill in this template</button>'
+   +'<button data-go="speaking" data-anchor="speak-'+m[0]+'">🎙️ Practise with timer &amp; recorder</button></div></div>'}).join("")
+ +'<div class="card mt deep"><h3>Master consolidation table</h3>'
+ +deepTable(["Task","Structure","Key language","Trap to avoid"],SPK_META.map(function(m){return ["T"+m[0]+" "+m[1]+" ("+m[2]+"/"+m[3]+")",m[5],m[6],m[7]]}))+'</div>'
+ +'<div class="card mt deep"><h3>Scoring framework — Speaking levels</h3>'
+ +deepTable(["Level","What the rater hears","What to fix next"],[
+ ["7–8","Main point clear, but ideas are thin, vocabulary repeats, pauses while searching for words; time often not filled.","Add signposts and one example per point; practise to the full timer."],
+ ["9","Organised answers with reasons and examples; some precise vocabulary; grammar mostly accurate; occasional hesitation.","Widen vocabulary, add conditionals/comparatives, smooth transitions."],
+ ["10","Two developed points every task, natural linking, topic vocabulary, mixed tenses and sentence types, confident pace to the closing line.","Polish intonation and idiom; remove remaining fillers."],
+ ["11–12","Flexible, nuanced, near-native control: humour, concession, precise word choice, effortless fluency under time pressure.","Maintain with timed mocks and recorded self-review."]])+'</div>'
+ +'<div class="card mt deep"><h3>Universal hacks — every task</h3><ul>'
+ +'<li><strong>Keywords, never sentences</strong> in prep — full sentences make you read robotically and run out of time.</li>'
+ +'<li><strong>Answer in the first 10 seconds</strong> — advice, opinion, choice or story stated before details.</li>'
+ +'<li><strong>Signpost out loud</strong> — First of all / In addition / However / Finally is free coherence marks.</li>'
+ +'<li><strong>One personal example</strong> per answer — In my experience… is specific, memorable and easy to speak.</li>'
+ +'<li><strong>Grammar variety on purpose</strong> — one conditional, one comparative, one past-tense anecdote where it fits.</li>'
+ +'<li><strong>Buy thinking time politely</strong> — Let me think… / That\u2019s a good question, instead of um and silence.</li>'
+ +'<li><strong>Land the ending</strong> — plan your closing line in prep; never stop mid-sentence.</li>'
+ +'<li><strong>Record and review</strong> — listen for fillers, repeated words and unfinished time, then re-record the same prompt.</li></ul></div>'
+ +'<div class="card mt deep"><h3>Resources</h3><ul>'
+ +'<li><strong>On this page:</strong> detailed T1–T8 guides above, plus the printable prep template for daily drills.</li>'
+ +'<li><strong>Templates — All Formats:</strong> fill-in, copy and download versions of every Speaking task, with the CAST frame.</li>'
+ +'<li><strong>Speaking practice:</strong> timed prompts with recording and transcript feedback for Tasks 1–8.</li>'
+ +'<li><strong>Vocabulary for CLB 9–10:</strong> flip-cards for the linking and topic words used in these templates.</li>'
+ +'<li><strong>Mock Tests:</strong> full timed rehearsals — Speaking last, exactly as on test day.</li>'
+ +'<li><strong>Official CELPIP sample tests and prep materials</strong> from the test provider — use them to check format and timing before test day.</li></ul>'
+ +'<div class="row"><button class="primary" data-go="printable">🖨️ Open printable prep template</button><button data-go="speaking">🎙️ Start speaking practice</button></div></div>'
+ +'</section>';
+M.insertAdjacentHTML("beforeend",masterHTML);
+
+const VOCAB_UPGRADES=[
+["good","beneficial / worthwhile / rewarding","Meal-prepping is worthwhile because it saves time."],
+["bad","harmful / inconvenient / stressful","Skipping breakfast can be harmful to your energy."],
+["thing","factor / aspect / detail","Another factor to consider is cost."],
+["very important","essential / crucial","Sleep is essential for memory."],
+["a lot of","a great deal of / plenty of","There is plenty of evidence for this."],
+["I think","In my opinion / I strongly believe","I strongly believe transit should be free."],
+["also","In addition / Furthermore","Furthermore, it saves money."],
+["but","However / On the other hand","However, the cost is a concern."],
+["because","since / as / due to the fact that","Since she was tired, she rested."],
+["get better","improve / make progress","Your speaking will improve with daily practice."],
+["help","support / assist / make a difference","This will make a real difference."],
+["happy","delighted / relieved / proud","I felt proud of what I had achieved."]];
+let printHTML='<section class="view" id="view-printable">'
+ +sectionHead("Speaking · printable prep","🖨️ Printable Prep Template — All 8 Speaking Parts","One prep sheet for every Speaking task: CAST, timed speech scaffolds, keyword note slots you can fill in, task types, do/avoid, vocabulary upgrades and a quick-glance summary. Built for a level 10+ target — download it, print it, and drill one part a day.")
+ +'<div class="row"><button class="primary" id="downloadPrintable">⬇️ Download printable prep template (.txt)</button>'
+ +'<button data-go="master">🎙️ Speaking Master Guide</button></div>'
+ +'<p class="small">To print this page, use your browser\u2019s Print command — the layout is print-clean. The download contains the full text version of everything below.</p>'
+ +'<div class="card mt deep"><h3>CAST — the frame for every part</h3>'
+ +deepTable(["Letter","Move","Model phrase"],[
+ ["C","Clear opening (5 sec)","Well… / In my opinion… / You won\u2019t believe…"],
+ ["A","Answer directly (one sentence)","If I were you, I would… / We should choose…"],
+ ["S","Support: two points + examples","First of all… For example… In addition…"],
+ ["T","Tie up with a closing line","Overall… / I hope that helps — you\u2019ve got this!"]])
+ +'<h4>How to use this sheet</h4><ol>'
+ +'<li>Pick one part (P1–P8) and read its timed scaffold once.</li>'
+ +'<li>Start the prep timer. Fill only the keyword slots — never full sentences.</li>'
+ +'<li>Speak to the full time, following the scaffold\u2019s time blocks.</li>'
+ +'<li>Record, listen back, tick the do/avoid list, and repeat the same prompt once.</li>'
+ +'<li>Rotate parts daily; do all 8 back-to-back once a week as a mini-mock.</li></ol></div>'
+ +SPK_META.map(function(m){const t=spkTpl(m[0]);const d=DEEP[t.id];
+   return '<div class="card mt tpl-card" id="print-p'+m[0]+'">'
+   +'<div class="row between"><h3>P'+m[0]+' · '+esc(m[1])+'</h3><span class="pill red">Prep '+m[2]+' · Speak '+m[3]+'</span></div>'
+   +'<p>'+esc(d.ask)+'</p>'
+   +'<div class="deep"><h4>Timed speech scaffold</h4>'
+   +deepTable(["Time","What to say / do","Model phrase"],d.timing)
+   +'<h4>Prep-note template — keyword slots</h4></div>'
+   +'<div class="tpl-fields">'+t.f.map(function(f){return '<label>'+esc(f)+'<textarea rows="2" data-print-field="'+m[0]+'" data-field-label="'+esc(f)+'" placeholder="Keywords only…"></textarea></label>'}).join("")+'</div>'
+   +'<div class="deep"><h4>Do / avoid</h4>'+deepTable(["\u274c Avoid","\u2705 Do"],d.dd)+'</div></div>'}).join("")
+ +'<div class="card mt deep"><h3>Task types table</h3>'
+ +deepTable(["Part","Type","Prep / Speak","Core structure"],SPK_META.map(function(m){return ["P"+m[0]+" "+m[1],m[4],m[2]+" / "+m[3],m[5]]}))+'</div>'
+ +'<div class="card mt deep"><h3>Vocabulary booster — upgrades for 10+</h3>'
+ +deepTable(["Instead of…","Say…","Example"],VOCAB_UPGRADES)+'</div>'
+ +'<div class="card mt deep"><h3>Quick-glance summary</h3>'
+ +deepTable(["Part","Open with","Signposts","Close with"],[
+ ["P1 Advice","Hi [Name], I understand…","First of all · In addition · Finally","I hope that helps — you\u2019ve got this!"],
+ ["P2 Experience","I\u2019ll never forget…","At first · Then · Finally","Looking back, I learned…"],
+ ["P3 Scene","This scene shows…","Foreground · Background · Left/right","The atmosphere seems… because…"],
+ ["P4 Predictions","In the next hour… will probably…","might · If…, then…","In the end, I believe…"],
+ ["P5 Compare","We should choose…","In terms of… · whereas…","So let\u2019s go with…"],
+ ["P6 Difficult","I\u2019m really sorry, but…","What happened was… · To fix this…","Would that work for you?"],
+ ["P7 Opinion","In my opinion…","First of all · Second · However","In conclusion, I strongly believe…"],
+ ["P8 Unusual","You won\u2019t believe…","Right in front of me… · People are…","I\u2019ll send you a photo!"]])
+ +'<div class="row"><button class="primary" id="downloadPrintable2">⬇️ Download printable prep template (.txt)</button></div></div>'
+ +'</section>';
+M.insertAdjacentHTML("beforeend",printHTML);
+function printableText(){
+ let out="PRINTABLE PREP TEMPLATE — ALL 8 SPEAKING PARTS (target: level 10+)"+NL+NL
+ +"CAST: Clear opening -> Answer directly -> Support with examples -> Tie up"+NL
+ +"HOW TO USE: read the scaffold, fill keyword slots during prep (never full sentences), speak to the full time, record and review, rotate parts daily."+NL;
+ SPK_META.forEach(function(m){const t=spkTpl(m[0]);const d=DEEP[t.id];
+  out+=NL+"=================================================="+NL
+  +"P"+m[0]+" "+m[1].toUpperCase()+" — Prep "+m[2]+" · Speak "+m[3]+NL+d.ask+NL
+  +NL+"TIMED SPEECH SCAFFOLD (Time | What to say/do | Model phrase)"+NL
+  +d.timing.map(function(r){return r.join(" | ")}).join(NL)+NL
+  +NL+"PREP-NOTE KEYWORD SLOTS"+NL
+  +t.f.map(function(f){const el=document.querySelector('[data-print-field="'+m[0]+'"][data-field-label="'+f.replace(/"/g,"")+'"]');
+    return "- "+f+": "+(el&&el.value.trim()?el.value.trim():"____________________")}).join(NL)+NL
+  +NL+"DO / AVOID (Avoid | Do)"+NL+d.dd.map(function(r){return r.join(" | ")}).join(NL)+NL;});
+ out+=NL+"VOCABULARY BOOSTER (Instead of | Say | Example)"+NL
+ +VOCAB_UPGRADES.map(function(r){return r.join(" | ")}).join(NL)+NL;
+ return out;
+}
+function downloadPrintable(){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([printableText()],{type:"text/plain"}));
+ a.download="celpip-speaking-printable-prep-all-8-parts.txt";a.click();
+}
+document.getElementById("downloadPrintable").addEventListener("click",downloadPrintable);
+document.getElementById("downloadPrintable2").addEventListener("click",downloadPrintable);
 
 /* Mock tests */
 M.insertAdjacentHTML("beforeend",`<section class="view" id="view-mock">${sectionHead("Mock tests · full exam simulation","🧪 Mock Tests","Sit a full mock in one sitting: Listening → Reading → Writing → Speaking, about 2 hours 45 minutes with no pausing. Use the section timers inside each skill, then review every error the same day.")}
@@ -912,6 +1293,9 @@ SPEAKING.forEach(t=>INDEX.push({label:"Speaking Task "+t.n+" — "+t.title,view:
 WRITING.email.concat(WRITING.survey).forEach(w=>INDEX.push({label:w.t,view:"writing"}));
 VOCAB.forEach(v=>INDEX.push({label:"Vocabulary: "+v[0]+" — "+v[2],view:"templates"}));
 ALL_TEMPLATES.forEach(t=>INDEX.push({label:"Template: "+t.t,view:"templates",anchor:"tpl-"+t.id}));
+INDEX.push({label:"Speaking Master Guide — all 8 tasks, 10+ formula",view:"master"});
+INDEX.push({label:"Printable Prep Template — all 8 Speaking parts",view:"printable"});
+SPK_META.forEach(m=>INDEX.push({label:"Master Guide T"+m[0]+" — "+m[1],view:"master",anchor:"master-t"+m[0]}));
 ["CLB 9","CLB 10","level descriptors","mock test","email template","survey template","note template","golden template","CAST","CASE","abbreviations","daily log","answer tracker","strategies"].forEach(k=>
  INDEX.push({label:k,view:k.includes("mock")?"mock":k.includes("template")?"templates":k.includes("strateg")?"dashboard":"levels"}));
 $("#search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const box=$("#searchResults");
