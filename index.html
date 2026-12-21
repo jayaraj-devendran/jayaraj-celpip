@@ -42,6 +42,15 @@ table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:
 .bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .4s}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:40px}
 .template{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;font-size:.98rem}
+.template.example{background:rgba(23,114,69,.08)}
+.tpl-card{scroll-margin-top:18px}.tpl-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.tpl-fields label{font-weight:700;font-size:.93rem;display:grid;gap:5px}.tpl-fields textarea{min-height:52px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.jump button{border-radius:999px}
+.tpl-banner{background:linear-gradient(135deg,#7a0a1e,var(--red));color:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.tpl-banner p{color:#ffe3e8}.tpl-banner button{background:#fff;color:var(--red2);border-color:#fff}
+.tpl-banner .pill{background:#fff;color:#7a0a1e}
+@media(max-width:700px){.tpl-fields{grid-template-columns:1fr}}
+@media print{aside,.jump,button,input[type=search]{display:none!important}.layout{grid-template-columns:1fr}main{max-width:none}.card{box-shadow:none;break-inside:avoid}}
 .vocab{cursor:pointer}.vocab .back{display:none}.vocab.flipped .front{display:none}.vocab.flipped .back{display:block}
 .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0}.check input{width:22px;height:22px;min-height:22px;margin-top:2px;flex:none}
 .level{border-top:6px solid var(--teal)}.level.high{border-top-color:var(--red)}
@@ -173,13 +182,388 @@ const SPEAKING=[
 
 const VOCAB=[["approximately","adv.","about; roughly","The trip takes approximately two hours."],["available","adj.","free to use or be seen","The manager is available after three."],["benefit","n./v.","an advantage","Regular exercise has many benefits."],["consequence","n.","a result of an action","One consequence of traffic is stress."],["convenient","adj.","easy and suitable","The bus stop is convenient for me."],["decline","v.","to decrease; to refuse politely","Sales declined last winter."],["essential","adj.","very necessary","Sleep is essential for memory."],["eventually","adv.","in the end, after time","Eventually, she found a good job."],["facility","n.","a building or service for a purpose","The recreation facility has a pool."],["frequently","adv.","often","He frequently works late."],["gradually","adv.","slowly, step by step","Prices gradually increased."],["however","adv.","but; in contrast","It rained; however, we still went."],["in addition","phrase","also; besides","In addition, the job offers training."],["instead","adv.","in place of something","Take the bus instead of driving."],["maintain","v.","to keep in good condition","Roads are expensive to maintain."],["neighbourhood","n.","the area around your home","Our neighbourhood has a small park."],["opportunity","n.","a good chance","It is an opportunity to learn."],["particularly","adv.","especially","I particularly enjoy winter sports."],["previous","adj.","earlier; before","My previous job was in retail."],["provide","v.","to give or supply","The course provides free materials."],["recommend","v.","to suggest as good","I recommend the morning class."],["reduce","v.","to make smaller or less","Carpooling can reduce costs."],["reliable","adj.","can be trusted","She is a reliable coworker."],["require","v.","to need; to demand","The job requires a licence."],["schedule","n./v.","a plan of times","My schedule changes every week."],["significant","adj.","important or large","There was a significant improvement."],["similarly","adv.","in the same way","Similarly, reading builds vocabulary."],["therefore","adv.","for that reason","It snowed; therefore, roads were slow."],["typically","adv.","usually","I typically wake at six."],["various","adj.","several different","We tried various restaurants."],["whereas","conj.","in contrast to","He likes tea, whereas I prefer coffee."],["in my opinion","phrase","speaking opener for Task 7","In my opinion, transit should be free."],["first of all","phrase","sequencing opener","First of all, cost is a factor."],["as a result","phrase","shows a consequence","As a result, traffic decreased."],["on the other hand","phrase","introduces the opposite side","On the other hand, it costs more."],["I look forward to","phrase","polite email closing","I look forward to your reply."]];
 
-const TEMPLATES=[
-{skill:"Listening — Note Template",body:"Part ___   Topic: ______________________\nWho is speaking? __________  Where? __________\nProblem / purpose: ____________________________\nKey details (numbers, times, prices): ____________\nOptions mentioned:  1) __________  2) __________\nFinal decision / speaker’s opinion: _______________\nWords I heard but didn’t know: ___________________"},
-{skill:"Reading — Note Template",body:"Part ___   Text type: email / diagram / information / viewpoints\nMain idea in 5 words: ____________________________\nNames & roles: __________________________________\nNumbers & dates: ________________________________\nOpinion A: ________________  Opinion B: __________\nTricky words + my guess: ________________________"},
-{skill:"Writing Task 1 — Email Frame (150–200 words)",body:"Subject: [clear, specific]\n\nDear [Name / Sir or Madam],\n\nI am writing to [purpose in one sentence].\n\n[Paragraph 2: details — what happened, when, examples.]\n\n[Paragraph 3: what you want — a specific request or solution, with a polite deadline if needed.]\n\nThank you for your time and attention. I look forward to your reply.\n\nSincerely,\n[Your full name]"},
-{skill:"Writing Task 2 — Survey Frame (150–200 words)",body:"In my opinion, [choice] is the better option, for two main reasons.\n\nFirst, [reason 1]. For example, [specific example]. As a result, [benefit].\n\nSecond, [reason 2]. [Supporting detail or example.] Although some people may argue [opposite point], [your reply to it].\n\nIn conclusion, [restate choice] because [summary of reasons]."},
-{skill:"Speaking — Universal Frame (all 8 tasks)",body:"OPEN (5 sec):  “Well, …” / “In my opinion, …” / “Let me tell you about …”\nPOINT 1 + example:  First, … For example, …\nPOINT 2 + example:  Also, … In fact, …\nCLOSE (5 sec):  “So, that’s why …” / “Overall, …”\n\nFillers to buy thinking time: “Let me think…” · “That’s a good question.”\nNever stop early — add one more example instead of silence."},
-{skill:"Speaking Task 5 & 6 — Persuade / Difficult Situation",body:"TASK 5:  “I think we should choose ___ because… The other option is good, but… For example… So let’s go with ___.”\n\nTASK 6:  “Hi ___, I’m calling about… I’m really sorry, but… What happened was… To fix this, I can… Would that work for you?”"}];
+/* Templates for every CELPIP format — original wording.
+   g=group id=anchor t=title m=meta p=purpose b=blank template f=fill-in fields e=filled example x=do/avoid + vocab */
+const TPL_GROUPS=[["listening","🎧 Listening templates — all 6 parts + toolkit","Draw the same boxes on your scratch paper every time. In the real test you hear each recording once, so the layout must be automatic."],
+["reading","📖 Reading templates — all 4 parts + trackers","Scan first, read second. Use the tracker so no question is left blank and every answer has evidence."],
+["writing","✍️ Writing golden templates — both tasks","Memorise the frame, then change the content. Plan for 3 minutes, write for 20, edit for 3–4."],
+["speaking","🎙️ Speaking templates — all 8 tasks + CAST","CAST: Clear opening → Answer directly → Support with examples → Tie up with a closing line. Use every second of speaking time."]];
+const ALL_TEMPLATES=[
+{g:"listening",id:"listen-toolkit",t:"Listening Toolkit — 30-Second Pre-Audio Checklist + Abbreviations",m:"Use before every part",p:"The 30 seconds before the audio are free marks: predict the topic, underline question keywords, and decide what kind of detail to listen for.",
+b:`BEFORE THE AUDIO (30 seconds)
+1. Part + topic guess: ______________________
+2. Who will speak? Where? __________________
+3. Question keywords underlined: ____________
+4. I must catch:  □ numbers  □ times  □ names  □ opinions  □ final decision
+5. Words I expect to hear: __________________
+
+ABBREVIATION & SYMBOL TOOLKIT
+b/c = because · w/ = with · w/o = without · govt = government
+approx = approximately · appt = appointment · info = information
+ex = example · ↑ increase · ↓ decrease · → leads to · = same as
+≠ different · + also/positive · – negative · ? not sure · ★ important
+Write sounds, not spelling. Never write full sentences.`,
+f:["Part + topic guess","Who will speak, and where?","Question keywords I underlined","Details I must catch (numbers / times / names / opinions)","Words I expect to hear","My own abbreviations to add"],
+e:`Part 1, topic guess: a problem with a class booking.
+Speakers: a parent and a community-centre worker.
+Keywords underlined: why, finally decide, how much.
+Must catch: days, times, the final decision.
+Expected words: register, refund, transfer, schedule.`,
+x:"DO: read every question before the audio starts. AVOID: writing full sentences — you will miss the next detail."},
+{g:"listening",id:"listen-1",t:"Listening Part 1 — Problem Solving",m:"Conversation · ~8 min",p:"Two people discuss a problem. The trap: the first suggestion is usually rejected — the answer is the final decision.",
+b:`PART 1 — PROBLEM SOLVING
+Speakers + place: __________________________
+THE PROBLEM: _______________________________
+Option A suggested: __________  Problem with A: ______
+Option B suggested: __________  Problem with B: ______
+FINAL DECISION ★: ___________________________
+Exact details (days / times / prices / names): ________`,
+f:["Speakers + place","The problem in my own words","Option A + why it does / doesn't work","Option B + why it does / doesn't work","★ Final decision","Exact details (days, times, prices, names)"],
+e:`Speakers: mother + community-centre worker, by phone.
+Problem: daughter's Saturday cooking class moved to Sunday; family can't do Sundays.
+Option A: Wednesday evening — clashes with piano. Option B: Friday — ages 12+, daughter is 10.
+★ Final decision: transfer to the November Saturday session; email confirmation today.`,
+x:"DO: star the final decision. AVOID: choosing an option that was only suggested, not agreed."},
+{g:"listening",id:"listen-2",t:"Listening Part 2 — Daily Life Conversation",m:"Conversation · ~6 min",p:"An everyday chat full of small details — times, prices, preferences. Details often change mid-conversation; note the corrected version.",
+b:`PART 2 — DAILY LIFE CONVERSATION
+Who + where: _______________________________
+Purpose of the conversation: __________________
+Detail 1 (time / price / place): _______________
+Detail 2: ______________  Detail 3: ____________
+CHANGE / CORRECTION ★: _____________________
+Final plan: _________________________________`,
+f:["Who + where","Purpose of the conversation","Key details (times, prices, places)","★ Change or correction I heard","Final plan","Words I heard but didn't know"],
+e:`Who: passenger + bus driver, at the stop.
+Purpose: getting to the university; which fare to buy.
+Details: bus runs until 6:00; single $3.25; day pass $11, expires at midnight.
+★ Correction: day pass does NOT work tomorrow.
+Final plan: tap for a single fare.`,
+x:"DO: write every number exactly. AVOID: assuming the first price or time mentioned is the final one."},
+{g:"listening",id:"listen-3",t:"Listening Part 3 — Listening for Information",m:"One speaker · ~7 min",p:"One speaker explains rules or facts. Listen for conditions and exceptions — words like unless, except, only, and at least.",
+b:`PART 3 — INFORMATION
+Topic: _____________________________________
+Main point 1: _______________________________
+Main point 2: _______________________________
+Main point 3: _______________________________
+Numbers / limits / deadlines: __________________
+EXCEPTIONS ★ (unless / except / only): __________
+Example given by the speaker: _________________`,
+f:["Topic","Main point 1","Main point 2","Main point 3","Numbers, limits, deadlines","★ Exceptions (unless / except / only)"],
+e:`Topic: Riverside Library rules.
+Points: borrow 20 items for 3 weeks; renew twice online; study rooms 2 hours/day.
+Numbers: DVDs/magazines 1 week; lost item = cost + $5 fee.
+★ Exception: no renewal if someone placed a hold; group rooms need 3+ people.`,
+x:"DO: circle exception words. AVOID: writing examples instead of the rule they illustrate."},
+{g:"listening",id:"listen-4",t:"Listening Part 4 — News Item",m:"News report · ~6 min",p:"A short news story. Catch the headline event first, then causes, numbers, and what happens next.",
+b:`PART 4 — NEWS ITEM
+HEADLINE (who did what): _____________________
+Where + when: _______________________________
+Why / cause: ________________________________
+Key numbers ★: ______________________________
+Who supports it? __________ Who opposes it? ______
+What happens next: ___________________________`,
+f:["Headline: who did what","Where + when","Why / cause","★ Key numbers","Supporters vs opponents","What happens next"],
+e:`Headline: city council extends downtown bike-lane pilot one more year.
+Cause: cycling trips ↑ 40%, cyclist collisions ↓ 25%.
+Opposition: shop owners — lost parking; petition with 2,000 signatures.
+Next: 15 side-street parking spots restored; final decision after next summer's study.`,
+x:"DO: separate facts from opinions. AVOID: mixing up which number belongs to which claim."},
+{g:"listening",id:"listen-5",t:"Listening Part 5 — Discussion",m:"3 speakers · ~9 min",p:"Several people discuss an issue. Your only job: attach every opinion to the right name.",
+b:`PART 5 — DISCUSSION
+Issue being discussed: ________________________
+Speaker 1 ______ : view __________ reason ______
+Speaker 2 ______ : view __________ reason ______
+Speaker 3 ______ : view __________ reason ______
+Who agrees with whom? ________________________
+New idea / compromise at the end ★: ____________`,
+f:["Issue being discussed","Speaker 1: name, view, reason","Speaker 2: name, view, reason","Speaker 3: name, view, reason","Who agrees with whom?","★ Compromise or final idea"],
+e:`Issue: build the new arena downtown or near the highway?
+Priya: downtown — restaurants + bus access. Marcus: highway — cheaper land, parking.
+Elena: torn; suggests a smaller downtown arena (5,000 seats, not 8,000).
+★ New idea on the table: smaller downtown arena.`,
+x:"DO: write initials (P / M / E) beside every point. AVOID: crediting the host with an opinion — the host only asks questions."},
+{g:"listening",id:"listen-6",t:"Listening Part 6 — Viewpoints",m:"One speaker · ~8 min",p:"The speaker presents two sides, then gives their own view at the end. The last opinion is the one questions love to test.",
+b:`PART 6 — VIEWPOINTS
+Issue: _____________________________________
+View A: ________________ evidence: ____________
+View B: ________________ evidence: ____________
+Compromise some people use: __________________
+SPEAKER'S OWN VIEW ★: ______________________
+Speaker's reason / warning: ____________________`,
+f:["Issue","View A + evidence","View B + evidence","Compromise mentioned","★ Speaker's own view","Speaker's reason or warning"],
+e:`Issue: working from home.
+View A (employees): no commute, flexible hours. View B (employers): teamwork suffers.
+Compromise: three office days a week.
+★ Speaker's view: judge results, not hours at a desk — companies that measure presence will lose good staff.`,
+x:"DO: wait for “in my view / I believe” before deciding the speaker's position. AVOID: picking View A just because it came first."},
+{g:"reading",id:"read-1",t:"Reading Part 1 — Correspondence (Email + Reply)",m:"~11 min",p:"Read the first email for the problem and request, then the reply for the answer, conditions, and next action.",
+b:`PART 1 — CORRESPONDENCE
+From ______ to ______  Relationship: ____________
+Purpose of email 1: __________________________
+Key details (dates / times / amounts): ____________
+What the writer asks for: ______________________
+Reply: agreed □  refused □  condition: __________
+ACTION still needed ★: _______________________`,
+f:["From / to / relationship","Purpose of the first email","Key details (dates, times, amounts)","What the writer asks for","Reply: agreed, refused, or condition","★ Action still needed, and by whom"],
+e:`From Sarah Mitchell (tenant, Unit 412) to Mr. Chen (property manager).
+Purpose: kitchen tap dripping since Monday; risk of cabinet water damage.
+Ask: plumber visit Thu or Fri afternoon.
+Reply: Thursday 1–3 p.m.; no charge (covered in rent). ★ Sarah must empty the cabinet under the sink.`,
+x:"DO: note who must do what next. AVOID: answering from the first email when the reply changed the plan."},
+{g:"reading",id:"read-2",t:"Reading Part 2 — Applying a Diagram / Schedule",m:"~9 min",p:"Do not read everything. Read the question, find the row and column, and check footnotes and conditions.",
+b:`PART 2 — DIAGRAM / SCHEDULE
+Title + what it shows: ________________________
+Categories (rows): ___________________________
+Categories (columns): _________________________
+Exact values I looked up: _____________________
+FOOTNOTES / CONDITIONS ★: __________________
+Calculation needed: __________________________`,
+f:["Title + what it shows","Row categories","Column categories","Exact values I looked up","★ Footnotes / conditions","Calculation I did"],
+e:`Title: Riverside Community Pool — Summer Schedule.
+Rows: Lane Swim, Public Swim, Aqua Fitness, Lessons. Columns: days + times.
+Looked up: Saturday lane swim 7:00–9:00 a.m.; adult $6, child $3.
+★ Conditions: Aqua Fitness needs registration; under-8s need an adult in the water; closed Aug 24–28.`,
+x:"DO: read the small print — conditions hide there. AVOID: reading the whole diagram before looking at the questions."},
+{g:"reading",id:"read-3",t:"Reading Part 3 — Reading for Information",m:"~10 min",p:"Label each paragraph with a 3-word main idea. Then match every statement to its paragraph before choosing.",
+b:`PART 3 — INFORMATION
+Topic: _____________________________________
+Paragraph 1 main idea: _______________________
+Paragraph 2 main idea: _______________________
+Paragraph 3 main idea: _______________________
+Paragraph 4 main idea: _______________________
+Statement → paragraph match: __________________
+Keywords that prove my answers ★: _____________`,
+f:["Topic","Paragraph 1 main idea (3 words)","Paragraph 2 main idea (3 words)","Paragraph 3 main idea (3 words)","Paragraph 4 main idea (3 words)","★ Keywords proving my answers"],
+e:`Topic: Canada's boreal forest.
+P1: huge carbon store. P2: birds breed, caribou declining. P3: Indigenous-led protection.
+Proof keywords: “more than all oil reserves”, “roads let wolves hunt”, “traditional knowledge with modern science”.`,
+x:"DO: match the statement to a paragraph first. AVOID: choosing an answer that is true in real life but not stated in the text."},
+{g:"reading",id:"read-4",t:"Reading Part 4 — Reading for Viewpoints",m:"~13 min",p:"Two people, opposite views. Build the opinion table first; the “who would agree?” questions then answer themselves.",
+b:`PART 4 — VIEWPOINTS
+Issue: _____________________________________
+Person A ______ : position ____________________
+   Reason 1: ____________ Reason 2: ____________
+Person B ______ : position ____________________
+   Reason 1: ____________ Reason 2: ____________
+POINT OF AGREEMENT ★: _____________________
+Who would agree with each statement? A / B / Both`,
+f:["Issue","Person A: name + position + reasons","Person B: name + position + reasons","★ Point of agreement","Statements: A / B / Both","Strong opinion words I noticed"],
+e:`Issue: charge drivers to enter downtown?
+Dr. Park (economist): yes — traffic falls, buses speed up, revenue funds transit.
+Marco Ruiz (shop owner): no — customers will go to the mall; fix transit first.
+★ Agreement: doing nothing is not an option (traffic averages 14 km/h).`,
+x:"DO: mark every claim A or B in the margin. AVOID: assuming the writer agrees with the first speaker."},
+{g:"reading",id:"read-tracker",t:"Reading — Printable Scan & Answer Tracker",m:"Print one per practice set",p:"One row per question. If you cannot write the evidence keyword, you are guessing — mark it and return if time allows.",
+b:`SCAN & ANSWER TRACKER   Part ___  Date _______  Time used ______
+Q# | Question keyword | Paragraph / location | My answer | Sure? ✓/? | Evidence keyword
+1  |                  |                      |           |           |
+2  |                  |                      |           |           |
+3  |                  |                      |           |           |
+4  |                  |                      |           |           |
+5  |                  |                      |           |           |
+6  |                  |                      |           |           |
+Guesses to revisit: ______   Blank answers left: 0 (never leave blanks!)`,
+f:["Part + date + time used","Q1–Q3: keyword → location → answer → evidence","Q4–Q6: keyword → location → answer → evidence","Questions I guessed (?)","Why I guessed (word / time / confusion)","Score + one fix for next time"],
+e:`Part 4, 12 minutes used.
+Q1 keyword “revenue” → Dr. Park paragraph → B, sure ✓, evidence “fund better transit”.
+Q5 guessed ? — confused A/B; fix: label opinions in the margin first next time.
+Score 4/5. Blank answers: 0.`,
+x:"DO: fill the evidence column before finalising. AVOID: spending 3 minutes on one question — mark ?, move on, return later."},
+{g:"reading",id:"read-log",t:"Reading — Daily Practice Log",m:"2 minutes after each session",p:"Progress comes from fixing error patterns, not from doing more passages blindly. Log every session.",
+b:`DAILY READING LOG
+Date: __________  Part practised: ____________
+Time taken: ______  Score: ______ / ______
+Error types:  □ vocabulary  □ scanning  □ opinion mix-up  □ ran out of time  □ careless
+New words learned (word = meaning): ____________
+One strategy to use next time: _________________
+Redo this part on (date): _____________________`,
+f:["Date + part practised","Time taken + score","My main error type today","New words learned (word = meaning)","One strategy for next time","Redo date"],
+e:`Date: Monday. Part 2 diagram, 8 minutes, score 4/5.
+Error type: careless — missed the footnote about registration.
+New words: accompanied = with someone; admission = entry price.
+Next time: read footnotes before answering. Redo on Thursday.`,
+x:"DO: redo the same part after 3 days. AVOID: logging only scores — the error type is the useful part."},
+{g:"writing",id:"write-case",t:"Writing — CASE Checklist + Do / Don't",m:"Check before you submit",p:"CASE: Clear purpose or choice → Answer every part of the prompt → Specific examples → Edit (tenses, articles, word count).",
+b:`CASE CHECKLIST
+□ C — Clear: my purpose / choice is obvious in the first two lines
+□ A — Answer all: every bullet in the prompt is covered
+□ S — Specific: real examples, names, dates, numbers — not general claims
+□ E — Edit: verb tenses · a/the · plural -s · 150–200 words
+
+DO: one idea per paragraph · linking words · polite, direct requests
+DON'T: copy the prompt · memorised phrases in every line · contractions in a formal email · finish under 150 words`,
+f:["C — My purpose / choice in one sentence","A — Prompt parts I must answer (list them)","S — Specific examples I will use","E — Errors I usually make (check these)","Linking words I will use","Final word count"],
+e:`C: I want a replacement jacket or a refund.
+A: explain the broken zipper + wrong size; say what I tried; state the solution.
+S: ordered March 3, size M, zipper broke on first use, emailed twice.
+E: check past tense + articles. Word count: 176.`,
+x:"DO: spend the last 3 minutes only on editing. AVOID: adding a new idea in the final paragraph."},
+{g:"writing",id:"write-1",t:"Writing Task 1 — Golden Email Template + Planner",m:"27 min · 150–200 words",p:"The frame examiners reward: clear subject, purpose in line one, developed details, one specific request, polite close.",
+b:`PLANNER (3 minutes)
+To: ____________  Tone: formal / friendly
+Purpose in one sentence: ______________________
+Detail 1: ______________ Detail 2: _____________
+My specific request + deadline: ________________
+
+GOLDEN EMAIL FRAME
+Subject: [specific — e.g., Request to reschedule Tuesday shift]
+
+Dear [Mr./Ms. ___ / Sir or Madam],
+
+I am writing to [purpose]. [One sentence of background.]  (~30 words)
+
+[Details paragraph: what happened, when, with examples. First… In addition… As a result…]  (~70 words)
+
+[Request paragraph: I would appreciate it if… / Could you please… by (date)?]  (~45 words)
+
+Thank you for your time and attention. I look forward to your reply.
+
+Sincerely,
+[Your full name]  (~20 words)   TOTAL: 150–200 words`,
+f:["To + tone (formal / friendly)","Purpose in one sentence","Detail 1 + Detail 2 (with dates/examples)","My specific request + deadline","Subject line","Closing line"],
+e:`Subject: Broken zipper — winter jacket, order #4821
+Dear Customer Service Team,
+I am writing to request a replacement for a winter jacket I ordered on March 3. Although the size chart listed medium as 96 cm, the jacket I received is much smaller, and its zipper broke the first time I used it.
+I have already emailed twice and attached photos, but I have not received a reply. As a result, I still have no warm jacket for my commute.
+I would appreciate it if you could send a replacement in size large, or refund the full amount, by March 20. Please let me know how to return the damaged item.
+Thank you for your time and attention. I look forward to your reply.
+Sincerely, Jayaraj (about 130 words — add one more detail sentence to reach 150+)`,
+x:"DO: state the solution you want — don't make the reader guess. AVOID: “Dear friend”, slang, or complaining without a request. Vocab: I am writing to… · I would appreciate it if… · Please let me know… · I look forward to your reply."},
+{g:"writing",id:"write-2",t:"Writing Task 2 — Golden Survey / Opinion Template + Planner",m:"26 min · 150–200 words",p:"Choose ONE side and defend it. Two developed reasons beat four thin ones; answering the other side briefly shows CLB 9+ thinking.",
+b:`PLANNER (3 minutes)
+My choice: __________________________________
+Reason 1: ______________ Example: ____________
+Reason 2: ______________ Example: ____________
+Other side's point: _______ My reply: ___________
+
+GOLDEN SURVEY FRAME
+In my opinion, [choice] is the better option, for two main reasons.  (~20 words)
+
+First, [reason 1]. For example, [specific example]. As a result, [benefit].  (~55 words)
+
+Second, [reason 2]. [Supporting detail.] Although some people may argue [opposite point], [your reply].  (~55 words)
+
+In conclusion, [restate choice] because [summary of both reasons].  (~25 words)
+TOTAL: 150–200 words`,
+f:["My choice (one side only)","Reason 1 + specific example","Reason 2 + specific example","Other side's point + my reply","Opening sentence","Conclusion sentence"],
+e:`In my opinion, the city should fund a new library branch rather than park upgrades, for two main reasons.
+First, a library serves everyone all year. For example, newcomers use it for language classes and job searches, and students study there in winter when parks are covered in snow. As a result, one building supports education, employment, and community life.
+Second, libraries are inexpensive to run compared with sports fields, which need constant maintenance. Although some people may argue that parks improve health, our neighbourhood already has three parks, whereas the nearest library is a 40-minute bus ride away.
+In conclusion, a library branch is the better investment because it helps more people, in every season, at a lower long-term cost. (about 135 words — expand one example to reach 150+)`,
+x:"DO: pick a side in sentence one and never switch. AVOID: “both options are good” endings. Vocab: In my opinion… · For instance… · On the other hand… · Consequently… · In conclusion…"},
+{g:"speaking",id:"speak-cast",t:"Speaking — CAST Frame (All 8 Tasks)",m:"Memorise this first",p:"CAST keeps every answer organised under pressure: Clear opening, Answer directly, Support with examples, Tie up at the end.",
+b:`CAST FRAME
+C — Clear opening (5 sec): “Well, …” / “In my opinion, …” / “Let me tell you about …”
+A — Answer directly: state your advice / opinion / choice / story in one sentence
+S — Support: First, … For example, …  Also, … In fact, …
+T — Tie up (5 sec): “So, that's why …” / “Overall, …” / “I hope that helps.”
+
+PREP-NOTE BOX (use for every task)
+Point 1: ______________ Example: _____________
+Point 2: ______________ Example: _____________
+Closing line: ________________________________
+Thinking-time phrases: “Let me think…” · “That's a good question.”`,
+f:["My clear opening line","My direct answer in one sentence","Point 1 + example","Point 2 + example","My closing line","Vocabulary I want to use"],
+e:`Task 7 example — C: “In my opinion, children should learn a second language in elementary school.”
+A: direct opinion stated. S: First, young children learn pronunciation easily — my niece… Also, it helps them understand other cultures…
+T: “Overall, starting early gives children skills they will use for life.”`,
+x:"DO: keep talking until the timer ends — add an example, never stop early. AVOID: memorising whole answers; examiners reward natural, organised speech."},
+{g:"speaking",id:"speak-1",t:"Speaking Task 1 — Giving Advice",m:"Prep 30s · Speak 90s",p:"Sound like a helpful friend: show you understand, give two or three practical suggestions, and encourage them.",
+b:`TASK 1 SCAFFOLD — GIVING ADVICE
+“Hi [name], I heard about [situation]. I understand how you feel.”
+“If I were you, I would [suggestion 1]. For example, …”
+“Also, you could [suggestion 2]. This would help because …”
+“One more thing — don't forget to [suggestion 3 / warning].”
+“I'm sure everything will work out. Let me know if you need help!”
+
+PREP NOTE: Situation ___ · Suggestion 1 ___ · Suggestion 2 ___ · Encouragement ___`,
+f:["Situation + empathy line","Suggestion 1 + example","Suggestion 2 + why it helps","Suggestion 3 / warning","Encouraging closing","Vocabulary to use"],
+e:`“Hi Priya, I heard your job interview is next month — I understand you're nervous. If I were you, I would practise answering common questions out loud every day; for example, record yourself on your phone. Also, you could join a conversation group at the library, because speaking with real people builds confidence. Don't forget to prepare two questions to ask them. I'm sure you'll do well — let me know how it goes!”`,
+x:"DO: use “you should / you could / why don't you…”. AVOID: talking about yourself instead of advising. Vocab: If I were you… · It might be a good idea to… · Make sure you… · Good luck!"},
+{g:"speaking",id:"speak-2",t:"Speaking Task 2 — Personal Experience",m:"Prep 30s · Speak 60s",p:"Tell one story in the past tense: when and where, what happened step by step, how you felt, what you learned.",
+b:`TASK 2 SCAFFOLD — PERSONAL EXPERIENCE
+“One experience I will never forget is [event].”
+“It happened [when / where], when I was …”
+“At first, … Then, … After that, … Finally, …”
+“I felt [emotion] because …”
+“Looking back, I learned that …”
+
+PREP NOTE: Event ___ · Sequence: first/then/finally ___ · Feeling ___ · Lesson ___`,
+f:["Event in one sentence","When + where","Sequence: at first / then / finally","How I felt + why","Lesson learned","Past-tense verbs to use"],
+e:`“One experience I will never forget is learning to swim as an adult. It happened two years ago at a community pool near my home. At first, I was afraid to put my face in the water. Then my instructor taught me to float, and after a few weeks I could swim one full length. Finally, I swam 500 metres without stopping. I felt proud because I had faced a fear. Looking back, I learned that it is never too late to start.”`,
+x:"DO: stay in the past tense and finish with a feeling or lesson. AVOID: listing many events with no detail. Vocab: I'll never forget… · At first… · Eventually… · Looking back…"},
+{g:"speaking",id:"speak-3",t:"Speaking Task 3 — Describing a Scene",m:"Prep 30s · Speak 60s",p:"Paint the picture in order: overall impression, foreground, background, left and right, people and actions, atmosphere.",
+b:`TASK 3 SCAFFOLD — DESCRIBING A SCENE
+“This scene shows [place] on [day / season]. It looks [busy / peaceful / cheerful].”
+“In the foreground, … / In the background, …”
+“On the left, … On the right, … In the middle, …”
+“People are [verb-ing] … A man is … Children are …”
+“The atmosphere seems … because …”
+
+PREP NOTE: Place ___ · Foreground ___ · Background ___ · Actions ___ · Atmosphere ___`,
+f:["Place + overall impression","Foreground details","Background details","Left / right / middle","People + actions (verb-ing)","Atmosphere + why"],
+e:`“This scene shows a farmers' market on a Saturday morning, and it looks lively. In the foreground, a woman is choosing tomatoes at a vegetable stall. In the background, there are rows of colourful tents. On the left, a musician is playing guitar, and on the right, children are eating ice cream. The atmosphere seems cheerful because everyone is smiling and chatting.”`,
+x:"DO: use present continuous (is/are + verb-ing) for actions. AVOID: inventing a story — describe only what you see. Vocab: in the foreground/background · on the left/right · it appears that…"},
+{g:"speaking",id:"speak-4",t:"Speaking Task 4 — Making Predictions",m:"Prep 30s · Speak 60s",p:"Same scene, future tense: what will probably happen next, what might happen, and why — with if-sentences.",
+b:`TASK 4 SCAFFOLD — MAKING PREDICTIONS
+“In the next few minutes / hour, I think [prediction 1] will happen.”
+“[Person] will probably … because …”
+“[Person] might / may … if …”
+“If [condition], then …”
+“In the end, I believe …”
+
+PREP NOTE: Prediction 1 ___ · Prediction 2 ___ · Reason ___ · If-sentence ___`,
+f:["Prediction 1 (will probably…)","Prediction 2 (might / may…)","Reason for my predictions","If-sentence","Final outcome I believe","Future forms to use"],
+e:`“In the next hour, the market will probably become even busier. The woman in the foreground will buy her vegetables and move to the bakery stall, because she is carrying an empty basket. The musician might earn more money if the crowd grows. If it starts to rain, people will run under the tents. In the end, I believe everyone will go home with fresh food and good memories.”`,
+x:"DO: mix will, probably, might, and if. AVOID: describing the present scene again. Vocab: will probably… · is likely to… · might… · In the end…"},
+{g:"speaking",id:"speak-5",t:"Speaking Task 5 — Comparing and Persuading",m:"Prep 60s · Speak 60s",p:"Compare both options fairly on two or three criteria, then persuade clearly. The other option gets one sentence — yours gets the rest.",
+b:`TASK 5 SCAFFOLD — COMPARE & PERSUADE
+“We have two options: [A] and [B]. I think we should choose [my choice].”
+“First, in terms of [cost / convenience], [choice] is better because …”
+“Second, [choice] is more [enjoyable / practical]. For example, …”
+“I know [other option] is also good, but [weakness].”
+“So, let's go with [choice]. What do you think?”
+
+PREP NOTE: Choice ___ · Criterion 1 ___ · Criterion 2 ___ · Other option's weakness ___`,
+f:["Two options + my choice","Criterion 1 comparison (cost / convenience)","Criterion 2 comparison (enjoyment / practicality)","Other option: one strength + its weakness","Persuasive closing","Comparison words to use"],
+e:`“We can take a beach vacation or rent a mountain cabin, and I think we should choose the cabin. First, in terms of cost, the cabin is cheaper because we can cook our own meals. Second, it is more relaxing — for example, we can hike in the morning and sit by the fire at night. I know the beach is fun, but it will be crowded and expensive in July. So let's go with the cabin. What do you think?”`,
+x:"DO: use comparatives (cheaper, more relaxing, better). AVOID: only praising your choice with no comparison. Vocab: compared with… · whereas… · on the other hand… · let's go with…"},
+{g:"speaking",id:"speak-6",t:"Speaking Task 6 — Difficult Situation",m:"Prep 60s · Speak 60s",p:"Be polite and solution-focused: greet, apologise, explain briefly, offer a fix, and check that it works for them.",
+b:`TASK 6 SCAFFOLD — DIFFICULT SITUATION
+“Hi [name], I'm calling about [topic]. I'm really sorry, but [problem].”
+“What happened was [brief explanation].”
+“I understand this is inconvenient for you.”
+“To fix this, I can [solution 1]. Or, if you prefer, [solution 2].”
+“Would that work for you? Thank you so much for understanding.”
+
+PREP NOTE: Problem ___ · Explanation ___ · Solution 1 ___ · Solution 2 ___`,
+f:["Greeting + apology","Brief explanation (what happened)","Empathy line","Solution 1 + solution 2","Check: Would that work for you?","Polite phrases to use"],
+e:`“Hi Daniel, I'm calling about your car. I'm really sorry, but it got a flat tire while I was driving home. What happened was that I drove over a nail near my street. I understand this is inconvenient, especially because you need the car tomorrow. To fix this, I can pay for a new tire today, or I can lend you my car until yours is repaired. Would either option work for you? Thank you for understanding.”`,
+x:"DO: offer a solution — never end with only the problem. AVOID: blaming the other person. Vocab: I'm really sorry, but… · What happened was… · To make up for it… · Would that work for you?"},
+{g:"speaking",id:"speak-7",t:"Speaking Task 7 — Expressing Opinions",m:"Prep 30s · Speak 90s",p:"Your longest answer: clear opinion, two reasons with examples, a brief nod to the other side, strong conclusion.",
+b:`TASK 7 SCAFFOLD — EXPRESSING OPINIONS
+“In my opinion, [opinion]. I have two main reasons.”
+“First of all, [reason 1]. For example, … As a result, …”
+“Second, [reason 2]. In fact, …”
+“Some people may argue [opposite view]. However, …”
+“In conclusion, I strongly believe [restate opinion].”
+
+PREP NOTE: Opinion ___ · Reason 1 + example ___ · Reason 2 + example ___ · Counterpoint ___`,
+f:["My opinion in one sentence","Reason 1 + example","Reason 2 + example","Opposite view + my reply","Strong conclusion","Opinion phrases to use"],
+e:`“In my opinion, cities should make public transit free. First of all, it would reduce traffic and pollution; for example, when one European city made buses free, car trips fell sharply. Second, free transit helps low-income families reach jobs and school. Some people may argue it is too expensive, however, the city would save money on road repairs and health care. In conclusion, I strongly believe free transit is an investment, not a cost.”`,
+x:"DO: fill all 90 seconds — two full reasons. AVOID: sitting on the fence. Vocab: In my opinion… · First of all… · As a result… · However… · In conclusion…"},
+{g:"speaking",id:"speak-8",t:"Speaking Task 8 — Describing an Unusual Situation",m:"Prep 30s · Speak 60s",p:"Call a friend and make them see it: surprise opening, vivid details, your reaction, and a guess about what is happening.",
+b:`TASK 8 SCAFFOLD — UNUSUAL SITUATION
+“Hi [name], you won't believe what I'm looking at right now!”
+“I'm at [place], and there is [unusual thing].”
+“He/She/It is [details: clothes, actions, objects] …”
+“People around are [reacting] … I feel [surprised / amused] because …”
+“I think [guess: maybe it's a film / a celebration / a lost pet]. I have to go — I'll send you a photo!”
+
+PREP NOTE: Unusual thing ___ · 3 details ___ · Reaction ___ · My guess ___`,
+f:["Surprise opening line","Place + unusual thing","Three vivid details","People's reaction + my feeling","My guess about what is happening","Descriptive words to use"],
+e:`“Hi Sara, you won't believe what I'm looking at right now! I'm outside my house, and there is a goat standing on my porch wearing a red scarf. It is chewing my welcome mat and staring at me like it owns the place. My neighbours are laughing and taking photos. I feel surprised but also amused. I think it escaped from a nearby farm. I have to go — I'll send you a photo!”`,
+x:"DO: sound natural and amused — this task tests descriptive vocabulary. AVOID: a flat list with no reaction. Vocab: You won't believe… · Right in front of me… · It looks like… · I have to go…"}];
 
 const LEVELS=[
 [12,"Advanced proficiency","Understands complex, abstract and idiomatic language; writes and speaks with precision and nuance."],
@@ -197,13 +581,14 @@ function record(skill,label,pct){state.scores.push({skill,label,pct});state.done
 function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null}
 
 /* ---------- navigation ---------- */
-const NAV=[["dashboard","🏠 Dashboard"],["listening","🎧 Listening"],["reading","📖 Reading"],["writing","✍️ Writing"],["speaking","🎙️ Speaking"],["templates","🗒️ Note Templates"],["mock","🧪 Mock Tests"],["levels","📊 Level Descriptors"],["progress","📈 Progress"]];
+const NAV=[["dashboard","🏠 Dashboard"],["templates","🗒️ Templates — All Formats"],["listening","🎧 Listening"],["reading","📖 Reading"],["writing","✍️ Writing"],["speaking","🎙️ Speaking"],["mock","🧪 Mock Tests"],["levels","📊 Level Descriptors"],["progress","📈 Progress"]];
 $("#nav").innerHTML=NAV.map(([id,label])=>`<button data-view="${id}">${label}</button>`).join("");
 function show(id){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
  $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
  window.scrollTo({top:0}); if(id==="progress")renderProgress(); if(id==="dashboard")updateDash();}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.view)});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;show(b.dataset.go);
+ if(b.dataset.anchor)setTimeout(()=>{const el=document.getElementById(b.dataset.anchor);if(el)el.scrollIntoView({behavior:"smooth"})},60)});
 
 /* ---------- quiz engine ---------- */
 function quizHTML(id,qs){return qs.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${esc(q[0])}</legend>
@@ -264,7 +649,11 @@ M.innerHTML=`<section class="view" id="view-dashboard">
  <div class="hero"><div class="eyebrow">CELPIP-General · CLB 9–10+ target</div>
  <h1>Your CELPIP practice room</h1>
  <p>Listening, Reading, Writing and Speaking in the real CELPIP format — original questions, exam timers, audio, recording and instant feedback. No login, nothing to install.</p>
- <div class="row"><button class="primary" data-go="listening">Start Listening</button><button data-go="mock">Take a mock test</button></div></div>
+ <div class="row"><button class="primary" data-go="templates">🗒️ Open all templates</button><button data-go="listening">Start Listening</button><button data-go="mock">Take a mock test</button></div></div>
+ <div class="tpl-banner mt"><h2>🗒️ Templates for every format</h2>
+ <p>One ready-to-use template for <strong>every</strong> CELPIP format — fill it in, copy it, download it to print, and study the filled example before you practise.</p>
+ <p><span class="pill">🎧 Listening · 6 parts + toolkit</span><span class="pill">📖 Reading · 4 parts + trackers</span><span class="pill">✍️ Writing · 2 golden templates</span><span class="pill">🎙️ Speaking · 8 tasks + CAST</span></p>
+ <div class="row"><button data-go="templates" data-anchor="tpl-group-listening">Listening templates</button><button data-go="templates" data-anchor="tpl-group-reading">Reading templates</button><button data-go="templates" data-anchor="tpl-group-writing">Writing templates</button><button data-go="templates" data-anchor="tpl-group-speaking">Speaking templates</button></div></div>
  <div class="grid g4 mt">
   <div class="card"><div class="stat" id="d-done">0</div><p>practice sets completed this session</p></div>
   <div class="card"><div class="stat" id="d-avg">—</div><p>average quiz score</p></div>
@@ -329,7 +718,7 @@ M.insertAdjacentHTML("beforeend",`<section class="view" id="view-writing">${sect
  ${["I answered every part of the prompt","My purpose / choice is clear in the first lines","Each paragraph has one main idea","I used specific examples, not only general statements","I used linking words (however, therefore, in addition, as a result)","I checked past-tense verbs, articles (a/the) and plural -s","I am between 150 and 200 words"].map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join("")}</div>
  <div class="card"><h3>Phrase bank — CLB 9–10</h3>
  <p><span class="pill">I am writing to…</span><span class="pill">I would appreciate it if…</span><span class="pill">As a result,…</span><span class="pill">In addition,…</span><span class="pill">On the other hand,…</span><span class="pill">For instance,…</span><span class="pill">Although some may argue…,</span><span class="pill">In conclusion,…</span><span class="pill">I look forward to your reply.</span><span class="pill">Please let me know if…</span></p>
- <p>Use the frames in <button data-go="templates">Note Templates</button> until the structure is automatic, then vary your sentences.</p></div>
+ <p>Use the frames in <button data-go="templates" data-anchor="tpl-group-writing">Writing golden templates</button> until the structure is automatic, then vary your sentences.</p></div>
 </div></section>`);
 
 function bindPrompt(selId,outId,list){const s=$("#"+selId);const upd=()=>{$("#"+outId).textContent=list[+s.value].p};s.addEventListener("change",upd);upd()}
@@ -399,15 +788,65 @@ function showTranscript(n,text){const box=$("#transcript-"+n);if(!text.trim())re
  box.hidden=false;box.innerHTML=`<strong>Transcript (${w.length} words):</strong> ${esc(text.trim())}<br>
  <span class="small">Fillers detected: ${fillers}. ${w.length>=110?"Good length for a 60–90 second answer.":w.length>=70?"Reasonable length — add one more example to fill the time.":"Quite short — aim for two points with examples."}</span>`}
 
-/* Templates + vocabulary */
-M.insertAdjacentHTML("beforeend",`<section class="view" id="view-templates">${sectionHead("Note templates & vocabulary","🗒️ Note Templates","Copy a template into your notebook and use it every practice session until it is automatic. In the real test you get scratch paper — a fixed layout saves thinking time.")}
-${TEMPLATES.map((t,i)=>`<div class="card mt"><div class="row between"><h3>${t.skill}</h3><button onclick="copyTemplate(${i},this)">Copy template</button></div>
-<div class="template">${esc(t.body)}</div></div>`).join("")}
-<h2 class="mt">Vocabulary for CLB 9–10</h2>
-<p class="small">Tap a card to flip it. Use each word in a spoken sentence before moving on.</p>
-<input id="vocabSearch" type="search" placeholder="Filter vocabulary…" aria-label="Filter vocabulary">
-<div class="grid g3 mt" id="vocabGrid"></div></section>`);
-function copyTemplate(i,btn){navigator.clipboard&&navigator.clipboard.writeText(TEMPLATES[i].body).then(()=>btn.textContent="Copied ✅").catch(()=>btn.textContent="Copy failed")}
+/* Templates for every format + vocabulary */
+const NL=String.fromCharCode(10);
+function tplCard(t,i){
+ return '<div class="card mt tpl-card" id="tpl-'+t.id+'" data-search="'+esc((t.t+" "+t.m+" "+t.p).toLowerCase())+'">'
+ +'<div class="row between"><h3>'+esc(t.t)+'</h3><span class="pill red">'+esc(t.m)+'</span></div>'
+ +'<p>'+esc(t.p)+'</p>'
+ +'<div class="template">'+esc(t.b)+'</div>'
+ +'<h3 class="mt">✏️ Fill it in</h3><div class="tpl-fields">'
+ +t.f.map(function(f,j){return '<label>'+esc(f)+'<textarea rows="2" data-tpl-field="'+i+'" data-field-label="'+esc(f)+'" placeholder="Type here…"></textarea></label>'}).join("")
+ +'</div>'
+ +'<div class="row mt"><button class="primary" onclick="copyTpl('+i+',this)">Copy my filled template</button>'
+ +'<button onclick="copyTplBlank('+i+',this)">Copy blank template</button>'
+ +'<button onclick="downloadTpl('+i+')">Download template (.txt)</button></div>'
+ +'<details><summary>✅ See a filled example</summary><div class="template example">'+esc(t.e)+'</div></details>'
+ +'<p class="small">'+esc(t.x)+'</p></div>';
+}
+let tplHTML='<section class="view" id="view-templates">'
+ +sectionHead("Templates · every CELPIP format","🗒️ Templates for every format","A template for each and every format: Listening Parts 1–6, Reading Parts 1–4, both Writing tasks, and Speaking Tasks 1–8 — plus toolkits, trackers and logs. Fill in the fields, copy or download to print, and study the filled example on every card.")
+ +'<div class="jump">'+TPL_GROUPS.map(function(g){return '<button data-go="templates" data-anchor="tpl-group-'+g[0]+'">'+esc(g[1].split(" — ")[0])+'</button>'}).join("")
+ +'<button data-go="templates" data-anchor="tpl-vocab">Vocabulary</button></div>'
+ +'<input id="tplSearch" type="search" placeholder="Filter templates — try: email, advice, diagram, opinion…" aria-label="Filter templates">';
+TPL_GROUPS.forEach(function(g){
+ tplHTML+='<h2 class="mt" id="tpl-group-'+g[0]+'" style="scroll-margin-top:18px">'+esc(g[1])+'</h2><p class="small" style="font-size:1rem">'+esc(g[2])+'</p>'
+ +ALL_TEMPLATES.map(function(t,i){return t.g===g[0]?tplCard(t,i):""}).join("");
+});
+tplHTML+='<h2 class="mt" id="tpl-vocab" style="scroll-margin-top:18px">Vocabulary for CLB 9–10</h2>'
+ +'<p class="small">Tap a card to flip it. Use each word in a spoken sentence before moving on.</p>'
+ +'<input id="vocabSearch" type="search" placeholder="Filter vocabulary…" aria-label="Filter vocabulary">'
+ +'<div class="grid g3 mt" id="vocabGrid"></div></section>';
+M.insertAdjacentHTML("beforeend",tplHTML);
+function tplText(i,filled){
+ const t=ALL_TEMPLATES[i];let out=t.t+NL+t.m+NL+NL+t.b+NL;
+ if(filled){
+  const fields=document.querySelectorAll('[data-tpl-field="'+i+'"]');
+  let any=false;let lines=[];
+  fields.forEach(function(el){if(el.value.trim()){any=true;lines.push(el.dataset.fieldLabel+": "+el.value.trim())}});
+  if(any)out+=NL+"MY FILLED-IN VERSION"+NL+lines.join(NL)+NL;
+ }
+ out+=NL+"FILLED EXAMPLE"+NL+t.e+NL+NL+t.x+NL;
+ return out;
+}
+function copyTpl(i,btn){copyText(tplText(i,true),btn)}
+function copyTplBlank(i,btn){copyText(tplText(i,false),btn)}
+function copyText(text,btn){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied ✅"}).catch(function(){btn.textContent="Copy failed — use Download"});
+ }else{btn.textContent="Copy not available — use Download"}
+}
+function downloadTpl(i){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([tplText(i,true)],{type:"text/plain"}));
+ a.download="celpip-template-"+ALL_TEMPLATES[i].id+".txt";a.click();
+}
+document.getElementById("tplSearch").addEventListener("input",function(e){
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll(".tpl-card").forEach(function(c){
+  c.style.display=(!q||c.dataset.search.includes(q))?"":"none";
+ });
+});
 function renderVocab(filter=""){const f=filter.toLowerCase();
  $("#vocabGrid").innerHTML=VOCAB.filter(v=>v.join(" ").toLowerCase().includes(f)).map(v=>
  `<div class="card vocab" tabindex="0" role="button" aria-label="Flashcard ${esc(v[0])}" onclick="this.classList.toggle('flipped')">
@@ -472,7 +911,8 @@ READING.forEach(s=>INDEX.push({label:"Reading Part "+s.part+" — "+s.title,view
 SPEAKING.forEach(t=>INDEX.push({label:"Speaking Task "+t.n+" — "+t.title,view:"speaking",anchor:"speak-"+t.n}));
 WRITING.email.concat(WRITING.survey).forEach(w=>INDEX.push({label:w.t,view:"writing"}));
 VOCAB.forEach(v=>INDEX.push({label:"Vocabulary: "+v[0]+" — "+v[2],view:"templates"}));
-["CLB 9","CLB 10","level descriptors","mock test","email template","survey template","note template","strategies"].forEach(k=>
+ALL_TEMPLATES.forEach(t=>INDEX.push({label:"Template: "+t.t,view:"templates",anchor:"tpl-"+t.id}));
+["CLB 9","CLB 10","level descriptors","mock test","email template","survey template","note template","golden template","CAST","CASE","abbreviations","daily log","answer tracker","strategies"].forEach(k=>
  INDEX.push({label:k,view:k.includes("mock")?"mock":k.includes("template")?"templates":k.includes("strateg")?"dashboard":"levels"}));
 $("#search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const box=$("#searchResults");
  if(q.length<2){box.innerHTML="";return}
