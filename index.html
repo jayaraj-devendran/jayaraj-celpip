@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Jayaraj CELPIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#14202e;--muted:#5b6b7c;--line:#d9e1e9;--navy:#102a43;--red:#c8102e;--red2:#9e0c24;--teal:#0e7c7b;--amber:#b7791f;--good:#177245;--bad:#b42318;--soft:#eaf0f6;--softred:#fdeef0;--shadow:0 8px 28px rgba(16,42,67,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1620;--panel:#162433;--ink:#eef4fa;--muted:#a9bccd;--line:#2b4057;--navy:#0a1c2e;--soft:#1d3249;--softred:#3a1d26;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.12;margin:.2em 0 .45em}h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.02em}h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800}h3{font-size:1.15rem}
+button,input,select,textarea{font:inherit;color:inherit}button{min-height:40px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:.5rem .9rem;font-weight:700}button:hover{border-color:var(--red)}button.primary{background:var(--red);border-color:var(--red);color:#fff}button.primary:hover{background:var(--red2)}button.ghost{background:transparent}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;min-height:42px;width:100%}textarea{line-height:1.55;resize:vertical}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+aside,main{min-width:0}.hero button:not(.primary){background:transparent;color:#fff;border-color:#7fa3c0}
+aside{background:var(--navy);color:#eaf2fa;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:"Libre Franklin";font-weight:900;font-size:1.45rem;line-height:1.1}.brand span{color:#ff5a6e}.tag{color:#b9cbdd;font-size:.92rem;margin:.35rem 0 1rem}
+.searchbox{position:relative;margin:14px 0}.searchbox input{background:#fff;color:#14202e;border:0}
+#searchResults{display:grid;gap:6px;margin-bottom:12px}#searchResults button{text-align:left;background:#1b3a57;color:#fff;border-color:#2c4f71;font-weight:600}
+nav{display:grid;gap:6px}nav button{text-align:left;background:transparent;color:#dce9f5;border-color:transparent;padding:.62rem .8rem}nav button.active{background:#fff;color:var(--navy)}nav button:hover{border-color:#496b8c}
+.side-note{margin-top:18px;background:#173650;border-radius:12px;padding:13px;font-size:.93rem;color:#cfe0ef}
+main{padding:30px clamp(16px,4vw,48px) 70px;max-width:1180px;width:100%;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(135deg,var(--navy),#1d4e6e);color:#fff;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"🍁";position:absolute;right:18px;top:8px;font-size:5rem;opacity:.16}
+.hero p{max-width:680px;color:#d7e6f3;font-size:1.08rem}.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--red)}.hero .eyebrow{color:#ffb3bc}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card p{color:var(--muted)}.stat{font-family:"Libre Franklin";font-size:2rem;font-weight:900}.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:.18rem .65rem;font-size:.86rem;font-weight:700;margin:.15rem .2rem .15rem 0}.pill.red{background:var(--softred);color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.mt{margin-top:18px}.small{font-size:.92rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft)}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--panel)}.q legend,.q .qt{font-weight:800;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}.opt input{width:auto;min-height:auto;margin-top:5px}.opt.correct{border-color:var(--good);background:rgba(23,114,69,.1)}.opt.wrong{border-color:var(--bad);background:rgba(180,35,24,.09)}
+.feedback{border-radius:12px;padding:14px;margin-top:12px;background:var(--soft)}.feedback.good{background:rgba(23,114,69,.12)}.feedback.bad{background:rgba(180,35,24,.1)}
+.passage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;white-space:pre-wrap}
+.script{display:none;background:var(--soft);border-radius:12px;padding:16px;white-space:pre-wrap;margin-top:12px}.script.show{display:block}
+.timer{font-family:"Libre Franklin";font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums}.timer.warn{color:var(--red)}
+.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .4s}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:40px}
+.template{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;font-size:.98rem}
+.vocab{cursor:pointer}.vocab .back{display:none}.vocab.flipped .front{display:none}.vocab.flipped .back{display:block}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0}.check input{width:22px;height:22px;min-height:22px;margin-top:2px;flex:none}
+.level{border-top:6px solid var(--teal)}.level.high{border-top-color:var(--red)}
+footer{color:var(--muted);font-size:.92rem;margin-top:34px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:18px 16px 14px;width:100%}nav{display:flex;flex-wrap:wrap}nav button{flex:1 1 30%;min-width:0;text-align:center;padding:.5rem .4rem;font-size:.95rem}.side-note{display:none}.g2,.g3,.g4{grid-template-columns:1fr}main{padding-top:20px}th,td{padding:10px}}
+@media(min-width:901px) and (max-width:1120px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">Jayaraj <span>CELPIP</span></div>
+  <div class="tag">Canadian English, practised properly. No login — just start.</div>
+  <div class="searchbox"><input id="search" type="search" placeholder="Search topics, tasks, words…" aria-label="Search"></div>
+  <div id="searchResults"></div>
+  <nav id="nav" aria-label="Sections"></nav>
+  <div class="side-note"><strong>Target: CLB 9–10+</strong><br>That means CELPIP level 9–10 or higher in every skill. Practise under time, then review every mistake.</div>
+</aside>
+<main id="main"></main>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- original practice content ---------- */
+const LISTENING=[
+{part:1,title:"Listening to Problem Solving",mins:8,desc:"A conversation about a problem. Listen for what each person suggests and what they finally decide.",
+script:"Woman: Hi, I’m calling about the community centre’s Saturday cooking class. I registered my daughter, but the email says the class moved to Sunday — and we can’t do Sundays.\nMan: I’m sorry about that. The kitchen is being repaired on Saturdays this month. I can move her to the Wednesday evening class, or give you a full refund.\nWoman: Wednesday is her piano lesson. Is there anything on Friday?\nMan: The Friday class is for ages twelve and up, and she’s ten, so I can’t put her in that one. But the repair should finish by the 28th, so Saturday classes return in November.\nWoman: November works. Can you keep her spot for the November session instead of refunding?\nMan: Absolutely. I’ll transfer her registration and email you the new dates today.",
+qs:[
+["Why can’t the woman accept the Sunday class?",["It is too expensive","Her family is unavailable on Sundays","Her daughter is too young","The class is full"],1,"She says “we can’t do Sundays.”"],
+["Why did the class move?",["The instructor quit","Too few students registered","The kitchen is being repaired","The centre is closed"],2,"Saturday kitchen repairs forced the move."],
+["Why can’t her daughter join the Friday class?",["It conflicts with piano","It is for ages 12 and up","It costs more","It is already full"],1,"The daughter is ten; Friday is 12+."],
+["What do they finally decide?",["A full refund","Wednesday evenings","Transfer to the November Saturday session","Wait for a phone call"],2,"She asks to keep the spot for November, and he agrees."]]},
+{part:2,title:"Listening to a Daily Life Conversation",mins:6,desc:"An everyday conversation. Track details like times, prices and preferences.",
+script:"Man: Excuse me, does this bus go to the university?\nDriver: It does, but only until six. After that you’d need the number 14 from the station.\nMan: It’s five-forty now, so I’m fine. How much is a single fare?\nDriver: Three dollars twenty-five, exact change or tap your card. A day pass is eleven dollars if you’ll be riding again.\nMan: I’m coming back tonight and again tomorrow morning, so the day pass makes sense. Actually — does the day pass work tomorrow?\nDriver: No, it expires at midnight. For tomorrow you’d need a new one. Two singles today and one tomorrow is still cheaper than two day passes.\nMan: Good point. I’ll just tap for a single. Thanks!",
+qs:[
+["Until what time does this bus go to the university?",["5:40","6:00","Midnight","It never does"],1,"“Only until six.”"],
+["How much is a single fare?",["$11.00","$3.25","$6.50","Free with a card"],1,"Three dollars twenty-five."],
+["When does a day pass expire?",["After 24 hours","At midnight","After three rides","On Sunday"],1,"It expires at midnight."],
+["What does the man decide to buy?",["A day pass","Two day passes","A single fare","A monthly pass"],2,"He taps for a single."]]},
+{part:3,title:"Listening for Information",mins:7,desc:"One speaker gives information. Note numbers, conditions and exceptions.",
+script:"Welcome to the Riverside Library. A few things before your tour. Your library card lets you borrow up to twenty items for three weeks. DVDs and magazines are the exception — those go out for one week only. You can renew most items twice online, unless someone else has placed a hold. Study rooms on the second floor can be booked for two hours a day; group rooms need at least three people. If you lose an item, you’ll pay the replacement cost plus a five-dollar processing fee. And a reminder: the library closes early, at five, on the last Friday of every month for staff training.",
+qs:[
+["How long can most items be borrowed?",["One week","Two weeks","Three weeks","One month"],2,"Twenty items for three weeks."],
+["Which items have a shorter loan period?",["Novels","DVDs and magazines","Children’s books","Reference books"],1,"DVDs and magazines: one week."],
+["When can you NOT renew an item?",["On weekends","When someone has placed a hold","After one renewal","If it is a DVD"],1,"A hold blocks renewal."],
+["What is required to book a group study room?",["A deposit","At least three people","A staff signature","Booking a week ahead"],1,"Group rooms need three or more people."]]},
+{part:4,title:"Listening to a News Item",mins:6,desc:"A short news report. Catch the main event, then the supporting details.",
+script:"City council voted last night to extend the downtown bike lane pilot for another year. The lanes, first painted last spring, were scheduled to be removed this month. A city report found cycling trips downtown rose by forty percent, while collisions involving cyclists fell by a quarter. Some shop owners, however, say the loss of parking has hurt business, and they presented a petition with two thousand signatures. Council’s compromise keeps the lanes but restores fifteen parking spots on side streets. A final decision on making the lanes permanent will come after next summer’s traffic study.",
+qs:[
+["What did council decide?",["Remove the bike lanes","Extend the pilot for a year","Make the lanes permanent now","Ban downtown parking"],1,"The pilot is extended one year."],
+["What happened to cycling trips downtown?",["They fell 25%","They rose 40%","They stayed the same","They doubled"],1,"Up forty percent."],
+["Why are some shop owners unhappy?",["Higher taxes","Loss of parking","Road closures","Noise from cyclists"],1,"They say lost parking hurt business."],
+["What compromise was included?",["Free parking for shoppers","Restoring 15 side-street parking spots","Closing lanes on weekends","A new parking garage"],1,"Fifteen spots restored on side streets."]]},
+{part:5,title:"Listening to a Discussion",mins:9,desc:"Several people discuss a topic. Track who holds which opinion.",
+script:"Host: Should our town build the new arena near the highway or downtown? Priya?\nPriya: Downtown. Fans can walk to restaurants, and it would bring life to the core on winter evenings.\nMarcus: I disagree. Downtown land is expensive, and traffic after games would be a nightmare. The highway site has room for parking and costs half as much.\nPriya: But a highway arena means everyone drives. Downtown, people can take the bus — the transit hub is two blocks away.\nElena: I’m torn. I like Priya’s point about restaurants, but Marcus is right about cost. Maybe downtown, but smaller — five thousand seats instead of eight.\nHost: A smaller downtown arena — that’s a new option on the table.",
+qs:[
+["Where does Priya want the arena?",["Near the highway","Downtown","Beside the transit hub parking lot","Outside town"],1,"Priya argues for downtown."],
+["What is Marcus’s main concern?",["Restaurant noise","Cost and traffic","Bus schedules","Arena size"],1,"Downtown land is expensive; traffic would be bad."],
+["What advantage of downtown does Priya mention second?",["Cheaper land","More parking","People can take the bus","Bigger building"],2,"The transit hub is two blocks away."],
+["What does Elena suggest?",["Cancel the arena","A smaller downtown arena","Two arenas","Wait five years"],1,"Five thousand seats instead of eight, downtown."]]},
+{part:6,title:"Listening to Viewpoints",mins:8,desc:"A speaker presents viewpoints on an issue. Identify the speaker’s own position.",
+script:"Working from home sounds like freedom, and for many employees it is: no commute, flexible hours, and fewer interruptions. Employers, though, worry that teamwork suffers when people rarely meet face to face. Some companies now require three office days a week as a middle ground. In my view, the debate misses the real question. It isn’t where people work — it’s whether managers judge results instead of hours at a desk. A company that measures outcomes can let people choose. One that measures presence will struggle either way, because good employees will simply leave for employers who trust them.",
+qs:[
+["What benefit of working from home is mentioned first?",["Higher pay","No commute","Better teamwork","Free equipment"],1,"No commute, flexible hours, fewer interruptions."],
+["What do employers worry about?",["Electricity costs","Teamwork suffering","Too many meetings","Office rent"],1,"Teamwork may suffer without face-to-face contact."],
+["What compromise do some companies use?",["Four-day weeks","Three office days a week","No meetings at all","Working from cafés"],1,"Three office days as a middle ground."],
+["What is the speaker’s own view?",["Everyone should return to the office","Judge results, not hours at a desk","Working from home should be banned","Managers should work from home"],1,"Measure outcomes, and let people choose."]]}
+];
+
+const READING=[
+{part:1,title:"Reading Correspondence",mins:11,desc:"An email and a reply. Answer questions, then notice how the reply completes the exchange.",
+passage:"Subject: Leaking tap — Unit 412\n\nDear Mr. Chen,\n\nI am writing about the kitchen tap in my unit, which has been dripping steadily since Monday. I placed a bucket under it, but the dripping is getting worse and I am concerned about water damage to the cabinet below.\n\nI work weekdays until 5 p.m., but I can be home on Thursday or Friday afternoon if a plumber needs access. Please let me know which day works so I can arrange to leave work early.\n\nThank you for your attention to this.\n\nSarah Mitchell, Unit 412\n\n— Reply —\n\nDear Ms. Mitchell,\n\nThank you for reporting this promptly. Our plumber can come Thursday between 1 and 3 p.m. If that window does not work, the next opening is the following Tuesday morning. There is no charge, as plumbing repairs are covered in your rent. Please move items out of the cabinet under the sink before Thursday.\n\nDavid Chen, Property Manager",
+qs:[
+["Why is Sarah concerned beyond the dripping itself?",["The noise keeps her awake","Possible water damage to the cabinet","Her water bill will rise","The bucket is too small"],1,"She mentions damage to the cabinet below."],
+["When can Sarah be home?",["Monday morning","Thursday or Friday afternoon","All week","Only on weekends"],1,"Thursday or Friday afternoon."],
+["What must Sarah do before Thursday?",["Pay a deposit","Empty the cabinet under the sink","Turn off the water","Buy a new tap"],1,"Move items out of the cabinet."],
+["Why is there no charge?",["The repair is small","Plumbing is covered in her rent","She reported it early","The plumber is a friend"],1,"Covered in her rent."],
+["If Thursday fails, when is the next opening?",["Friday afternoon","Monday","The following Tuesday morning","In two weeks"],2,"The following Tuesday morning."]]},
+{part:2,title:"Reading to Apply a Diagram",mins:9,desc:"Use the information panel to answer. Scan for the exact detail — do not read every word first.",
+passage:"RIVERSIDE COMMUNITY POOL — SUMMER SCHEDULE\n\nLane Swim: Mon–Fri 6:00–8:00 a.m. · Sat 7:00–9:00 a.m.\nPublic Swim: Daily 1:00–4:00 p.m. · Fri also 6:00–8:00 p.m.\nAqua Fitness: Tue & Thu 9:00–10:00 a.m. (registration required)\nSwimming Lessons: Mon & Wed 4:30–6:30 p.m. (children 4–12)\n\nAdmission: Adult $6 · Child (under 13) $3 · Senior (65+) $4\nFamily pass (2 adults + up to 3 children): $15/day\nChildren under 8 must be accompanied by an adult in the water.\nThe pool closes for maintenance Aug 24–28.",
+qs:[
+["When is lane swim on Saturday?",["6:00–8:00 a.m.","7:00–9:00 a.m.","1:00–4:00 p.m.","There is none"],1,"Sat 7:00–9:00 a.m."],
+["Which activity requires registration?",["Public swim","Lane swim","Aqua fitness","Family swim"],2,"Aqua fitness: registration required."],
+["A family of 2 adults and 2 children pays separately: how much?",["$15","$18","$12","$20"],1,"6+6+3+3 = $18 — the $15 family pass saves $3."],
+["A 7-year-old at public swim must…",["wear a life jacket","be accompanied by an adult in the water","take lessons first","pay the adult price"],1,"Under 8: adult in the water."],
+["When is the pool closed for maintenance?",["Aug 1–5","Aug 24–28","Every Friday evening","It never closes"],1,"Aug 24–28."]]},
+{part:3,title:"Reading for Information",mins:10,desc:"A factual passage. Match each statement to the paragraph that supports it.",
+passage:"Canada’s boreal forest is one of the largest intact forests on Earth, stretching from Yukon to Newfoundland. It stores an enormous amount of carbon in its trees, soil and wetlands — by some estimates, more than all the world’s oil reserves combined. When the forest is disturbed by logging or fire, some of that carbon returns to the atmosphere.\n\nThe forest is also home to billions of migratory birds that breed there each summer before flying as far as South America. Woodland caribou, however, have declined sharply, largely because roads and clearings let wolves travel farther and hunt more easily.\n\nIndigenous nations have lived in and governed parts of the boreal forest for thousands of years. In recent decades, several Indigenous-led protected areas have been established, combining traditional knowledge with modern science to decide where development should and should not occur.",
+qs:[
+["The boreal forest stretches…",["only across Ontario","from Yukon to Newfoundland","along the Arctic coast","from BC to Manitoba"],1,"Yukon to Newfoundland."],
+["Disturbing the forest can…",["increase rainfall","release stored carbon","attract caribou","stop migration"],1,"Carbon returns to the atmosphere."],
+["Why have woodland caribou declined?",["Birds compete for food","Roads help wolves hunt more easily","Winters are colder","Hunting by tourists"],1,"Roads and clearings help wolves travel and hunt."],
+["Migratory birds breed in the boreal forest in…",["winter","summer","autumn only","spring only"],1,"They breed there each summer."],
+["Indigenous-led protected areas combine…",["logging and tourism","traditional knowledge and modern science","farming and hunting","mining and conservation"],1,"Traditional knowledge with modern science."]]},
+{part:4,title:"Reading for Viewpoints",mins:13,desc:"Two viewpoints on one issue. Decide who would agree with each statement.",
+passage:"Should cities charge drivers to enter downtown? Economist Dr. Lena Park says yes. “Congestion pricing works wherever it is tried. Traffic falls, buses move faster, and the revenue can fund better transit. London and Stockholm proved it years ago.”\n\nSmall-business owner Marco Ruiz disagrees. “My customers drive in from the suburbs. Add a daily charge and they will shop at the mall instead. The city says revenue will improve transit, but my street has waited ten years for a single bus shelter. Fix transit first — then talk about charging drivers.”\n\nBoth agree on one point: doing nothing is not an option. Downtown traffic now moves at an average of 14 km/h at rush hour, slower than a bicycle.",
+qs:[
+["Dr. Park believes congestion pricing…",["has never been tried","reduces traffic and funds transit","only works in London","hurts bus service"],1,"Traffic falls, buses move faster, revenue funds transit."],
+["Marco Ruiz fears customers will…",["take the bus","shop at the mall instead","move downtown","stop shopping"],1,"They will shop at the mall instead."],
+["What does Ruiz want done first?",["Lower taxes","Improve transit","Build parking","Widen roads"],1,"“Fix transit first.”"],
+["Both speakers agree that…",["pricing is fair","doing nothing is not an option","bicycles are too slow","transit is already good"],1,"Doing nothing is not an option."],
+["Rush-hour downtown traffic averages…",["40 km/h","25 km/h","14 km/h","8 km/h"],2,"14 km/h, slower than a bicycle."]]}
+];
+
+const WRITING={
+email:[
+{t:"Email 1 — Problem with a purchase",p:"You bought a winter jacket online. It arrived with a broken zipper, and the size is smaller than the chart promised. Write an email to the store’s customer service (150–200 words). Explain the problem, say what you have already tried, and state clearly what solution you want."},
+{t:"Email 2 — Asking a manager",p:"Your work schedule conflicts with a course you want to take on Tuesday evenings. Write an email to your manager (150–200 words). Explain the course, why it helps your job, and propose how your shifts could be covered."},
+{t:"Email 3 — Invitation with a request",p:"You are organizing a neighbourhood clean-up day. Write an email to your neighbours (150–200 words). Invite them, give the plan for the day, and ask for specific help (tools, snacks, or a truck)."},
+{t:"Email 4 — Complaint to a landlord",p:"The heating in your apartment has stopped working twice this month. Write an email to your landlord (150–200 words). Describe the problem and its effect on you, and request a permanent repair by a specific date."}],
+survey:[
+{t:"Survey 1 — Work from home",p:"Your company is deciding: should employees work from home three days a week, or come to the office every day? Choose ONE option and explain your reasons with examples (150–200 words)."},
+{t:"Survey 2 — City spending",p:"Your city can fund only one project: a new public library branch, or upgrades to local parks and sports fields. Choose ONE and defend your choice (150–200 words)."},
+{t:"Survey 3 — Learning online",p:"A college asks: are online courses as effective as in-person classes for adult learners? Choose a position and support it with reasons and examples (150–200 words)."},
+{t:"Survey 4 — Four-day week",p:"A survey asks whether a four-day work week would improve people’s lives. Choose a position and support it with reasons and examples (150–200 words)."}]};
+
+const SPEAKING=[
+{n:1,title:"Giving Advice",prep:30,speak:90,prompts:["Your friend wants to improve their English before a job interview next month. Give them advice on how to prepare.","Your cousin is moving to a new city for work and feels nervous. Give advice on settling in."]},
+{n:2,title:"Talking about a Personal Experience",prep:30,speak:60,prompts:["Talk about a time you learned something new as an adult. What happened, and how did you feel?","Talk about a memorable trip you took. Where did you go, and what made it special?"]},
+{n:3,title:"Describing a Scene",prep:30,speak:60,prompts:["Imagine a busy farmers’ market on a Saturday morning. Describe the scene in detail: people, stalls, sounds and atmosphere.","Imagine a snowy park in winter with families skating and children playing. Describe the scene in detail."]},
+{n:4,title:"Making Predictions",prep:30,speak:60,prompts:["The market scene continues for another hour. Predict what will happen next and why.","Dark clouds are gathering over the winter park. Predict what will happen next and why."]},
+{n:5,title:"Comparing and Persuading",prep:60,speak:60,prompts:["Your family must choose: a beach vacation or a mountain cabin trip. Compare the two and persuade them to choose one.","You and a friend will buy a gift together: a tablet or a bicycle. Compare them and persuade your friend."]},
+{n:6,title:"Dealing with a Difficult Situation",prep:60,speak:60,prompts:["You borrowed a friend’s car and it got a flat tire. Call your friend, explain, and propose a solution.","You promised to help a coworker move on Saturday, but you must work that day. Explain and offer an alternative."]},
+{n:7,title:"Expressing Opinions",prep:30,speak:90,prompts:["Do you think children should learn a second language in elementary school? Give your opinion with reasons.","Should cities make public transit free? Give your opinion with reasons and examples."]},
+{n:8,title:"Describing an Unusual Situation",prep:30,speak:60,prompts:["You see a man in a business suit riding a unicycle while carrying a birthday cake. Call a friend and describe what you see.","You open your door and find a goat standing on your porch wearing a scarf. Call a friend and describe it."]}];
+
+const VOCAB=[["approximately","adv.","about; roughly","The trip takes approximately two hours."],["available","adj.","free to use or be seen","The manager is available after three."],["benefit","n./v.","an advantage","Regular exercise has many benefits."],["consequence","n.","a result of an action","One consequence of traffic is stress."],["convenient","adj.","easy and suitable","The bus stop is convenient for me."],["decline","v.","to decrease; to refuse politely","Sales declined last winter."],["essential","adj.","very necessary","Sleep is essential for memory."],["eventually","adv.","in the end, after time","Eventually, she found a good job."],["facility","n.","a building or service for a purpose","The recreation facility has a pool."],["frequently","adv.","often","He frequently works late."],["gradually","adv.","slowly, step by step","Prices gradually increased."],["however","adv.","but; in contrast","It rained; however, we still went."],["in addition","phrase","also; besides","In addition, the job offers training."],["instead","adv.","in place of something","Take the bus instead of driving."],["maintain","v.","to keep in good condition","Roads are expensive to maintain."],["neighbourhood","n.","the area around your home","Our neighbourhood has a small park."],["opportunity","n.","a good chance","It is an opportunity to learn."],["particularly","adv.","especially","I particularly enjoy winter sports."],["previous","adj.","earlier; before","My previous job was in retail."],["provide","v.","to give or supply","The course provides free materials."],["recommend","v.","to suggest as good","I recommend the morning class."],["reduce","v.","to make smaller or less","Carpooling can reduce costs."],["reliable","adj.","can be trusted","She is a reliable coworker."],["require","v.","to need; to demand","The job requires a licence."],["schedule","n./v.","a plan of times","My schedule changes every week."],["significant","adj.","important or large","There was a significant improvement."],["similarly","adv.","in the same way","Similarly, reading builds vocabulary."],["therefore","adv.","for that reason","It snowed; therefore, roads were slow."],["typically","adv.","usually","I typically wake at six."],["various","adj.","several different","We tried various restaurants."],["whereas","conj.","in contrast to","He likes tea, whereas I prefer coffee."],["in my opinion","phrase","speaking opener for Task 7","In my opinion, transit should be free."],["first of all","phrase","sequencing opener","First of all, cost is a factor."],["as a result","phrase","shows a consequence","As a result, traffic decreased."],["on the other hand","phrase","introduces the opposite side","On the other hand, it costs more."],["I look forward to","phrase","polite email closing","I look forward to your reply."]];
+
+const TEMPLATES=[
+{skill:"Listening — Note Template",body:"Part ___   Topic: ______________________\nWho is speaking? __________  Where? __________\nProblem / purpose: ____________________________\nKey details (numbers, times, prices): ____________\nOptions mentioned:  1) __________  2) __________\nFinal decision / speaker’s opinion: _______________\nWords I heard but didn’t know: ___________________"},
+{skill:"Reading — Note Template",body:"Part ___   Text type: email / diagram / information / viewpoints\nMain idea in 5 words: ____________________________\nNames & roles: __________________________________\nNumbers & dates: ________________________________\nOpinion A: ________________  Opinion B: __________\nTricky words + my guess: ________________________"},
+{skill:"Writing Task 1 — Email Frame (150–200 words)",body:"Subject: [clear, specific]\n\nDear [Name / Sir or Madam],\n\nI am writing to [purpose in one sentence].\n\n[Paragraph 2: details — what happened, when, examples.]\n\n[Paragraph 3: what you want — a specific request or solution, with a polite deadline if needed.]\n\nThank you for your time and attention. I look forward to your reply.\n\nSincerely,\n[Your full name]"},
+{skill:"Writing Task 2 — Survey Frame (150–200 words)",body:"In my opinion, [choice] is the better option, for two main reasons.\n\nFirst, [reason 1]. For example, [specific example]. As a result, [benefit].\n\nSecond, [reason 2]. [Supporting detail or example.] Although some people may argue [opposite point], [your reply to it].\n\nIn conclusion, [restate choice] because [summary of reasons]."},
+{skill:"Speaking — Universal Frame (all 8 tasks)",body:"OPEN (5 sec):  “Well, …” / “In my opinion, …” / “Let me tell you about …”\nPOINT 1 + example:  First, … For example, …\nPOINT 2 + example:  Also, … In fact, …\nCLOSE (5 sec):  “So, that’s why …” / “Overall, …”\n\nFillers to buy thinking time: “Let me think…” · “That’s a good question.”\nNever stop early — add one more example instead of silence."},
+{skill:"Speaking Task 5 & 6 — Persuade / Difficult Situation",body:"TASK 5:  “I think we should choose ___ because… The other option is good, but… For example… So let’s go with ___.”\n\nTASK 6:  “Hi ___, I’m calling about… I’m really sorry, but… What happened was… To fix this, I can… Would that work for you?”"}];
+
+const LEVELS=[
+[12,"Advanced proficiency","Understands complex, abstract and idiomatic language; writes and speaks with precision and nuance."],
+[11,"Advanced","Handles demanding academic/workplace English with only occasional minor errors."],
+[10,"Highly effective","CLB 10. Communicates fluently in most situations; errors rarely affect meaning. A strong target for competitive immigration points."],
+[9,"Effective","CLB 9. Understands main ideas and details; can argue a viewpoint clearly. The common minimum target for many programs."],
+[8,"Good","CLB 8. Handles everyday and some workplace communication; some errors with complex ideas."],
+[7,"Adequate","CLB 7. Gets the main point across in familiar situations; limited range of vocabulary."],
+[6,"Developing","CLB 6. Understands simple, familiar topics; frequent errors may slow communication."],
+[5,"Initial","CLB 5. Basic communication on familiar topics with support and repetition."]];
+
+/* ---------- state (this session only) ---------- */
+const state={scores:[],done:new Set(),writing:0,speaking:0};
+function record(skill,label,pct){state.scores.push({skill,label,pct});state.done.add(skill+":"+label);updateDash();}
+function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null}
+
+/* ---------- navigation ---------- */
+const NAV=[["dashboard","🏠 Dashboard"],["listening","🎧 Listening"],["reading","📖 Reading"],["writing","✍️ Writing"],["speaking","🎙️ Speaking"],["templates","🗒️ Note Templates"],["mock","🧪 Mock Tests"],["levels","📊 Level Descriptors"],["progress","📈 Progress"]];
+$("#nav").innerHTML=NAV.map(([id,label])=>`<button data-view="${id}">${label}</button>`).join("");
+function show(id){$$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
+ $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ window.scrollTo({top:0}); if(id==="progress")renderProgress(); if(id==="dashboard")updateDash();}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.view)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+
+/* ---------- quiz engine ---------- */
+function quizHTML(id,qs){return qs.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${esc(q[0])}</legend>
+ ${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" value="${j}"><span>${"ABCD"[j]}. ${esc(o)}</span></label>`).join("")}
+ <div class="feedback" id="${id}-fb-${i}" hidden></div></fieldset>`).join("")+
+ `<div class="row"><button class="primary" onclick="grade('${id}')">Check answers</button><span class="small" id="${id}-score"></span></div>`}
+const QUIZZES={};
+function grade(id){const {qs,skill,label}=QUIZZES[id];let right=0;
+ qs.forEach((q,i)=>{const sel=document.querySelector(`input[name="${id}-${i}"]:checked`);
+  const fb=$("#"+id+"-fb-"+i);fb.hidden=false;
+  $$("input[name='"+id+"-"+i+"']").forEach(inp=>{inp.closest(".opt").classList.remove("correct","wrong");
+   if(+inp.value===q[2])inp.closest(".opt").classList.add("correct");
+   else if(inp.checked)inp.closest(".opt").classList.add("wrong")});
+  const ok=sel&&+sel.value===q[2];if(ok)right++;
+  fb.className="feedback "+(ok?"good":"bad");
+  fb.innerHTML=(ok?"✅ Correct. ":"❌ Not quite — the answer is "+"ABCD"[q[2]]+". ")+esc(q[3]);});
+ const pct=Math.round(right/qs.length*100);
+ $("#"+id+"-score").textContent=`Score: ${right}/${qs.length} (${pct}%)`+(pct>=80?" — CLB 9–10 pace. Keep it up!":pct>=60?" — close. Review the explanations and retry.":" — review, then try again without looking.");
+ record(skill,label,pct);}
+
+/* ---------- timers ---------- */
+const timers={};
+function timerHTML(id,label,secs){return `<div class="card"><div class="small">${label}</div><div class="timer" id="t-${id}">${fmt(secs)}</div>
+ <div class="row"><button class="primary" onclick="toggleTimer('${id}',${secs})" id="tb-${id}">Start</button>
+ <button onclick="resetTimer('${id}',${secs})">Reset</button></div></div>`}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function beep(){try{const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+ const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+ o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ctx.currentTime+.35)}catch(e){}}
+function toggleTimer(id,secs){const t=timers[id]||(timers[id]={left:secs,run:false,int:null});
+ if(t.run){clearInterval(t.int);t.run=false;$("#tb-"+id).textContent="Resume";return}
+ t.run=true;$("#tb-"+id).textContent="Pause";
+ t.int=setInterval(()=>{t.left--;const el=$("#t-"+id);if(!el){clearInterval(t.int);return}
+  el.textContent=fmt(Math.max(t.left,0));el.classList.toggle("warn",t.left<=30);
+  if(t.left<=0){clearInterval(t.int);t.run=false;$("#tb-"+id).textContent="Start";beep();
+   if(window.onTimerDone)window.onTimerDone(id);}},1000)}
+function resetTimer(id,secs){const t=timers[id];if(t){clearInterval(t.int);t.run=false;t.left=secs}
+ const el=$("#t-"+id);if(el){el.textContent=fmt(secs);el.classList.remove("warn")}
+ const b=$("#tb-"+id);if(b)b.textContent="Start"}
+
+/* ---------- TTS ---------- */
+let speaking=false;
+function speakText(text,btn){if(!("speechSynthesis" in window)){btn.textContent="Audio not supported in this browser";return}
+ if(speaking){speechSynthesis.cancel();speaking=false;btn.textContent="▶ Play audio";return}
+ const clean=text.replace(/^(Woman|Man|Driver|Host|Priya|Marcus|Elena):/gm,"");
+ const u=new SpeechSynthesisUtterance(clean);u.lang="en-CA";u.rate=.95;
+ const v=speechSynthesis.getVoices().find(v=>/en[-_]CA/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+ if(v)u.voice=v;speaking=true;btn.textContent="⏹ Stop";
+ u.onend=u.onerror=()=>{speaking=false;btn.textContent="▶ Play audio"};
+ speechSynthesis.speak(u)}
+
+/* ---------- build views ---------- */
+const M=$("#main");
+function sectionHead(kicker,title,sub){return `<div class="eyebrow">${kicker}</div><h2>${title}</h2><p class="small" style="font-size:1rem;max-width:760px">${sub}</p>`}
+
+/* Dashboard */
+M.innerHTML=`<section class="view" id="view-dashboard">
+ <div class="hero"><div class="eyebrow">CELPIP-General · CLB 9–10+ target</div>
+ <h1>Your CELPIP practice room</h1>
+ <p>Listening, Reading, Writing and Speaking in the real CELPIP format — original questions, exam timers, audio, recording and instant feedback. No login, nothing to install.</p>
+ <div class="row"><button class="primary" data-go="listening">Start Listening</button><button data-go="mock">Take a mock test</button></div></div>
+ <div class="grid g4 mt">
+  <div class="card"><div class="stat" id="d-done">0</div><p>practice sets completed this session</p></div>
+  <div class="card"><div class="stat" id="d-avg">—</div><p>average quiz score</p></div>
+  <div class="card"><div class="stat" id="d-write">0</div><p>writing drafts analysed</p></div>
+  <div class="card"><div class="stat" id="d-speak">0</div><p>speaking recordings made</p></div></div>
+ <h2 class="mt">The exam at a glance</h2>
+ <div style="overflow:hidden;border-radius:14px"><table>
+ <tr><th>Skill</th><th>Format</th><th>Time</th><th></th></tr>
+ <tr><td><strong>🎧 Listening</strong></td><td>6 parts · 38 questions</td><td>47–55 min</td><td><button data-go="listening">Practise</button></td></tr>
+ <tr><td><strong>📖 Reading</strong></td><td>4 parts · 38 questions</td><td>55–60 min</td><td><button data-go="reading">Practise</button></td></tr>
+ <tr><td><strong>✍️ Writing</strong></td><td>Task 1 email + Task 2 survey · 150–200 words each</td><td>53–60 min</td><td><button data-go="writing">Practise</button></td></tr>
+ <tr><td><strong>🎙️ Speaking</strong></td><td>8 tasks · 30–60 sec prep, 60–90 sec speaking</td><td>15–20 min</td><td><button data-go="speaking">Practise</button></td></tr>
+ </table></div>
+ <h2 class="mt">Strategies for CLB 9–10+</h2>
+ <div class="grid g2">
+  <div class="card"><h3>🎧 Listening</h3><p>Read the questions <em>before</em> the audio starts. Note numbers and names exactly. Wrong options often repeat words from the audio with the meaning changed — listen for the final decision, not the first suggestion.</p></div>
+  <div class="card"><h3>📖 Reading</h3><p>Budget your minutes per part and never leave blanks. For diagrams, scan for the detail instead of reading everything. In Viewpoints, label every opinion with its speaker’s name.</p></div>
+  <div class="card"><h3>✍️ Writing</h3><p>150–200 words means a clear structure, not more words. One purpose per paragraph, specific examples, and linking words (however, therefore, in addition). Leave 3 minutes to check verb tenses and articles.</p></div>
+  <div class="card"><h3>🎙️ Speaking</h3><p>Use all your speaking time. Two points with examples beat one long point. If you get stuck, say “For example…” and invent a detail — fluency matters more than perfect grammar.</p></div>
+ </div>
+ <div class="card mt"><h3>📅 A simple weekly rhythm</h3>
+ <p><span class="pill">Mon</span> Listening Parts 1–3 <span class="pill">Tue</span> Reading Parts 1–2 <span class="pill">Wed</span> Writing email + survey <span class="pill">Thu</span> Speaking Tasks 1–4 <span class="pill">Fri</span> Listening 4–6 + Reading 3–4 <span class="pill">Sat</span> Full mock test <span class="pill">Sun</span> Review every mistake</p></div>
+</section>`;
+
+/* Listening */
+let lh=`<section class="view" id="view-listening">${sectionHead("Listening · 6 parts · 38 questions in the real test","🎧 Listening practice","Press play and listen once, like the real test. Answer from memory and your notes — then check. Open the transcript only after scoring. Audio uses your device’s English voice.")}
+<div class="row">${timerHTML("listen-all","Full Listening section timer",50*60)}</div>`;
+LISTENING.forEach((s,i)=>{const id="L"+(i+1);QUIZZES[id]={qs:s.qs,skill:"Listening",label:"Part "+s.part};
+ lh+=`<div class="card mt" id="listen-${s.part}"><div class="row between"><h3>Part ${s.part} — ${s.title}</h3><span class="pill red">~${s.mins} min</span></div>
+ <p>${s.desc}</p>
+ <div class="row"><button class="primary" id="play-${id}">▶ Play audio</button>
+ <button onclick="document.getElementById('script-${id}').classList.toggle('show')">Show / hide transcript</button></div>
+ <div class="script" id="script-${id}">${esc(s.script)}</div>${quizHTML(id,s.qs)}</div>`});
+lh+=`</section>`;M.insertAdjacentHTML("beforeend",lh);
+LISTENING.forEach((s,i)=>{const id="L"+(i+1);$("#play-"+id).addEventListener("click",e=>speakText(s.script,e.target))});
+
+/* Reading */
+let rh=`<section class="view" id="view-reading">${sectionHead("Reading · 4 parts · 38 questions in the real test","📖 Reading practice","Work against the clock. Skim for the main idea first, then hunt for details. Every answer is supported by the text — if you can’t point to the line, reconsider.")}
+<div class="row">${timerHTML("read-all","Full Reading section timer",57*60)}</div>`;
+READING.forEach((s,i)=>{const id="R"+(i+1);QUIZZES[id]={qs:s.qs,skill:"Reading",label:"Part "+s.part};
+ rh+=`<div class="mt" id="read-${s.part}"><div class="row between"><h3>Part ${s.part} — ${s.title}</h3><span class="pill red">~${s.mins} min</span></div>
+ <p class="small">${s.desc}</p><div class="passage">${esc(s.passage)}</div>${quizHTML(id,s.qs)}</div>`});
+rh+=`</section>`;M.insertAdjacentHTML("beforeend",rh);
+
+/* Writing */
+M.insertAdjacentHTML("beforeend",`<section class="view" id="view-writing">${sectionHead("Writing · 2 tasks · 150–200 words each","✍️ Writing practice","Task 1 is an email (27 minutes); Task 2 answers a survey question (26 minutes). Pick a prompt, start the timer, write, then analyse your draft for length, structure and linking words.")}
+<div class="grid g2">
+ <div class="card"><h3>Task 1 — Writing an Email</h3><label class="small">Prompt</label>
+ <select id="emailSel">${WRITING.email.map((w,i)=>`<option value="${i}">${w.t}</option>`).join("")}</select>
+ <p id="emailPrompt"></p>${timerHTML("write1","Task 1 timer",27*60)}</div>
+ <div class="card"><h3>Task 2 — Responding to Survey Questions</h3><label class="small">Prompt</label>
+ <select id="surveySel">${WRITING.survey.map((w,i)=>`<option value="${i}">${w.t}</option>`).join("")}</select>
+ <p id="surveyPrompt"></p>${timerHTML("write2","Task 2 timer",26*60)}</div>
+</div>
+<div class="card mt"><div class="row between"><h3>Your draft</h3><span class="pill" id="wordCount">0 words · target 150–200</span></div>
+<textarea id="draft" rows="12" placeholder="Write here. Aim for 150–200 words: greeting / opinion, two developed points with examples, polite closing / conclusion."></textarea>
+<div class="row mt"><button class="primary" id="analyse">Analyse my writing</button>
+<button id="copyDraft">Copy draft</button><button id="downloadDraft">Download .txt</button></div>
+<div id="writeFeedback"></div></div>
+<div class="grid g2 mt">
+ <div class="card"><h3>Self-check before you finish</h3>
+ ${["I answered every part of the prompt","My purpose / choice is clear in the first lines","Each paragraph has one main idea","I used specific examples, not only general statements","I used linking words (however, therefore, in addition, as a result)","I checked past-tense verbs, articles (a/the) and plural -s","I am between 150 and 200 words"].map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join("")}</div>
+ <div class="card"><h3>Phrase bank — CLB 9–10</h3>
+ <p><span class="pill">I am writing to…</span><span class="pill">I would appreciate it if…</span><span class="pill">As a result,…</span><span class="pill">In addition,…</span><span class="pill">On the other hand,…</span><span class="pill">For instance,…</span><span class="pill">Although some may argue…,</span><span class="pill">In conclusion,…</span><span class="pill">I look forward to your reply.</span><span class="pill">Please let me know if…</span></p>
+ <p>Use the frames in <button data-go="templates">Note Templates</button> until the structure is automatic, then vary your sentences.</p></div>
+</div></section>`);
+
+function bindPrompt(selId,outId,list){const s=$("#"+selId);const upd=()=>{$("#"+outId).textContent=list[+s.value].p};s.addEventListener("change",upd);upd()}
+bindPrompt("emailSel","emailPrompt",WRITING.email);
+bindPrompt("surveySel","surveyPrompt",WRITING.survey);
+const LINKERS=["however","therefore","in addition","as a result","for example","for instance","on the other hand","although","in conclusion","first","second","finally","moreover","consequently","in my opinion"];
+$("#draft").addEventListener("input",e=>{const n=words(e.target.value).length;
+ $("#wordCount").textContent=n+" words · target 150–200"+(n>=150&&n<=200?" ✅":n>200?" — trim it":"")});
+function words(t){return t.trim()?t.trim().split(/\s+/):[]}
+$("#analyse").addEventListener("click",()=>{const t=$("#draft").value,w=words(t),n=w.length;
+ const sents=t.split(/[.!?]+/).filter(x=>x.trim().length>2).length;
+ const paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ const low=" "+t.toLowerCase()+" ";
+ const used=LINKERS.filter(l=>low.includes(l));
+ const uniq=new Set(w.map(x=>x.toLowerCase().replace(/[^a-z'-]/g,""))).size;
+ let score=0;const notes=[];
+ if(n>=150&&n<=200){score+=30;notes.push("✅ Length is in the 150–200 target zone.")}else if(n>=120&&n<=230){score+=18;notes.push("⚠️ Length is close — aim for 150–200 words exactly.")}else notes.push("❌ Length is outside the target — the examiner expects 150–200 words.");
+ if(paras>=3){score+=20;notes.push("✅ Clear paragraphing ("+paras+" paragraphs).")}else notes.push("⚠️ Use at least 3 paragraphs: opening, body, closing.");
+ if(sents>=8){score+=15;notes.push("✅ "+sents+" sentences — good development.")}else notes.push("⚠️ Only "+sents+" sentences — develop each point with an example.");
+ if(used.length>=4){score+=20;notes.push("✅ Strong linking: "+used.join(", ")+".")}else if(used.length>=2){score+=12;notes.push("⚠️ Some linking ("+used.join(", ")+") — add however / therefore / in addition.")}else notes.push("❌ Add linking words to show organisation.");
+ if(n&&uniq/n>.55){score+=15;notes.push("✅ Varied vocabulary ("+uniq+" different words).")}else if(n)notes.push("⚠️ Vocabulary repeats — vary your word choices.");
+ const band=score>=85?"CLB 10 pace":score>=70?"CLB 9 pace":score>=50?"CLB 7–8 pace":"Keep building — use the template frame";
+ $("#writeFeedback").innerHTML=`<div class="feedback ${score>=70?"good":""}"><strong>Structure score: ${score}/100 — ${band}</strong><br>${notes.join("<br>")}<br><span class="small">This checks length, structure and cohesion only — grammar accuracy still needs your own proofread.</span></div>`;
+ state.writing++;record("Writing","Draft analysis",score);});
+$("#copyDraft").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#draft").value);e.target.textContent="Copied ✅"}catch(_){e.target.textContent="Select the text and copy manually"}});
+$("#downloadDraft").addEventListener("click",()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([$("#draft").value],{type:"text/plain"}));a.download="celpip-writing.txt";a.click()});
+
+/* Speaking */
+let sh=`<section class="view" id="view-speaking">${sectionHead("Speaking · 8 tasks · 15–20 minutes","🎙️ Speaking practice","Real CELPIP timing: short preparation, then speak until the timer ends. Record yourself, play it back, and check the transcript for fillers and unfinished sentences.")}
+<div class="card"><h3>How to run a task</h3><p>1) Read the prompt. 2) Start the prep timer and note two points. 3) When it beeps, start the speaking timer and record. 4) Play back and self-score: fluency, vocabulary, grammar, task completion.</p></div>`;
+SPEAKING.forEach(t=>{sh+=`<div class="card mt" id="speak-${t.n}"><div class="row between"><h3>Task ${t.n} — ${t.title}</h3>
+ <span><span class="pill">Prep ${t.prep}s</span><span class="pill red">Speak ${t.speak}s</span></span></div>
+ <label class="small">Prompt</label><select id="sp-sel-${t.n}">${t.prompts.map((p,i)=>`<option value="${i}">Prompt ${i+1}</option>`).join("")}</select>
+ <p id="sp-prompt-${t.n}" style="font-size:1.08rem"></p>
+ <div class="grid g2">${timerHTML("prep"+t.n,"Preparation",t.prep)}${timerHTML("speak"+t.n,"Speaking",t.speak)}</div>
+ <div class="row mt"><button class="primary" id="rec-${t.n}">● Record</button><span class="small" id="rec-status-${t.n}"></span></div>
+ <audio id="audio-${t.n}" controls style="width:100%;margin-top:10px;display:none"></audio>
+ <div class="feedback" id="transcript-${t.n}" hidden></div></div>`});
+sh+=`</section>`;M.insertAdjacentHTML("beforeend",sh);
+SPEAKING.forEach(t=>{const sel=$("#sp-sel-"+t.n),out=$("#sp-prompt-"+t.n);
+ const upd=()=>out.textContent=t.prompts[+sel.value];sel.addEventListener("change",upd);upd();
+ setupRecorder(t.n)});
+
+function setupRecorder(n){const btn=$("#rec-"+n),status=$("#rec-status-"+n);let rec=null,chunks=[],stream=null,recog=null,finalText="";
+ btn.addEventListener("click",async()=>{
+  if(rec&&rec.state==="recording"){rec.stop();if(recog)try{recog.stop()}catch(e){}return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){status.textContent="Recording is not supported in this browser — practise aloud with the timer.";return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){status.textContent="Microphone permission was not granted.";return}
+  chunks=[];rec=new MediaRecorder(stream);
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());
+   const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}));
+   const a=$("#audio-"+n);a.src=url;a.style.display="block";
+   btn.textContent="● Record again";status.textContent="Recorded — press play and listen critically.";
+   state.speaking++;state.done.add("Speaking:Task "+n);updateDash();
+   showTranscript(n,finalText)};
+  finalText="";
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){recog=new SR();recog.lang="en-CA";recog.continuous=true;recog.interimResults=false;
+   recog.onresult=e=>{for(const r of e.results)if(r.isFinal)finalText+=r[0].transcript+" "};
+   try{recog.start()}catch(e){}}
+  rec.start();btn.textContent="⏹ Stop recording";status.textContent="Recording… speak until the timer ends.";});}
+function showTranscript(n,text){const box=$("#transcript-"+n);if(!text.trim())return;
+ const w=words(text),fillers=(text.toLowerCase().match(/\b(um+|uh+|like|you know)\b/g)||[]).length;
+ box.hidden=false;box.innerHTML=`<strong>Transcript (${w.length} words):</strong> ${esc(text.trim())}<br>
+ <span class="small">Fillers detected: ${fillers}. ${w.length>=110?"Good length for a 60–90 second answer.":w.length>=70?"Reasonable length — add one more example to fill the time.":"Quite short — aim for two points with examples."}</span>`}
+
+/* Templates + vocabulary */
+M.insertAdjacentHTML("beforeend",`<section class="view" id="view-templates">${sectionHead("Note templates & vocabulary","🗒️ Note Templates","Copy a template into your notebook and use it every practice session until it is automatic. In the real test you get scratch paper — a fixed layout saves thinking time.")}
+${TEMPLATES.map((t,i)=>`<div class="card mt"><div class="row between"><h3>${t.skill}</h3><button onclick="copyTemplate(${i},this)">Copy template</button></div>
+<div class="template">${esc(t.body)}</div></div>`).join("")}
+<h2 class="mt">Vocabulary for CLB 9–10</h2>
+<p class="small">Tap a card to flip it. Use each word in a spoken sentence before moving on.</p>
+<input id="vocabSearch" type="search" placeholder="Filter vocabulary…" aria-label="Filter vocabulary">
+<div class="grid g3 mt" id="vocabGrid"></div></section>`);
+function copyTemplate(i,btn){navigator.clipboard&&navigator.clipboard.writeText(TEMPLATES[i].body).then(()=>btn.textContent="Copied ✅").catch(()=>btn.textContent="Copy failed")}
+function renderVocab(filter=""){const f=filter.toLowerCase();
+ $("#vocabGrid").innerHTML=VOCAB.filter(v=>v.join(" ").toLowerCase().includes(f)).map(v=>
+ `<div class="card vocab" tabindex="0" role="button" aria-label="Flashcard ${esc(v[0])}" onclick="this.classList.toggle('flipped')">
+   <div class="front"><h3>${esc(v[0])}</h3><span class="pill">${esc(v[1])}</span><p class="small">Tap to reveal meaning</p></div>
+   <div class="back"><h3>${esc(v[0])}</h3><p><strong>${esc(v[2])}</strong></p><p>“${esc(v[3])}”</p></div></div>`).join("")||"<p>No words match.</p>"}
+renderVocab();$("#vocabSearch").addEventListener("input",e=>renderVocab(e.target.value));
+
+/* Mock tests */
+M.insertAdjacentHTML("beforeend",`<section class="view" id="view-mock">${sectionHead("Mock tests · full exam simulation","🧪 Mock Tests","Sit a full mock in one sitting: Listening → Reading → Writing → Speaking, about 2 hours 45 minutes with no pausing. Use the section timers inside each skill, then review every error the same day.")}
+<div class="grid g3">
+ ${[1,2,3].map(i=>`<div class="card"><h3>Mock Test ${i}</h3><p>${["All 6 Listening parts, 4 Reading parts, both Writing tasks, Speaking Tasks 1–8.","Same structure, alternate prompts: choose Prompt 2 in Speaking and the second Writing prompts.","Exam-day rehearsal: strict timing, one listen only, no transcript until the end."][i-1]}</p>
+ <p><span class="pill">🎧 50 min</span><span class="pill">📖 57 min</span><span class="pill">✍️ 53 min</span><span class="pill">🎙️ 18 min</span></p>
+ <button class="primary" onclick="startMock(${i})">Start Mock ${i}</button></div>`).join("")}
+</div>
+<div id="mockRunner"></div></section>`);
+function startMock(i){$("#mockRunner").innerHTML=`<div class="card mt"><h3>Mock Test ${i} — in progress</h3>
+ ${timerHTML("mock"+i,"Total mock timer (2 h 45 min)",165*60)}
+ ${[["listening","🎧 Listening — Parts 1–6, one listen each"],["reading","📖 Reading — Parts 1–4"],["writing","✍️ Writing — email + survey, 150–200 words each"],["speaking","🎙️ Speaking — Tasks 1–8, record every answer"]].map(s=>
+ `<div class="check"><input type="checkbox" aria-label="Done: ${s[1]}"><span>${s[1]} &nbsp;<button data-go="${s[0]}">Open</button></span></div>`).join("")}
+ <p class="small">Tick each section as you finish it, then check your scores under Progress.</p></div>`;
+ $("#mockRunner").scrollIntoView({behavior:"smooth"})}
+
+/* Levels */
+M.insertAdjacentHTML("beforeend",`<section class="view" id="view-levels">${sectionHead("CELPIP levels & CLB","📊 Level Descriptors","CELPIP scores run from level 3 to 12 and line up with Canadian Language Benchmarks (CLB). Your lowest skill usually decides your outcome — train the weakest one hardest.")}
+<div class="grid g2">${LEVELS.map(l=>`<div class="card level ${l[0]>=9?"high":""}"><div class="row between"><h3>Level ${l[0]}</h3><span class="pill ${l[0]>=9?"red":""}">${l[1]}</span></div><p>${l[2]}</p></div>`).join("")}</div>
+<div class="card mt"><h3>What examiners reward at 9–10+</h3>
+<p><strong>Content:</strong> every part of the task answered, with specific detail. <strong>Vocabulary:</strong> precise, varied words — not memorised phrases everywhere. <strong>Grammar:</strong> a mix of simple and complex sentences, mostly accurate. <strong>Fluency & organisation:</strong> clear structure, natural linking, no long silences or rambling.</p></div>
+</section>`);
+
+/* Progress */
+M.insertAdjacentHTML("beforeend",`<section class="view" id="view-progress">${sectionHead("Your progress","📈 Progress","Scores from this session. Download a copy before you close the page if you want to keep a record.")}
+<div id="progressBody"></div>
+<div class="row mt"><button class="primary" id="downloadProgress">Download progress (.txt)</button>
+<button id="resetProgress">Reset session</button></div></section>`);
+function renderProgress(){const bySkill={};
+ state.scores.forEach(s=>{(bySkill[s.skill]=bySkill[s.skill]||[]).push(s.pct)});
+ const skills=["Listening","Reading","Writing","Speaking"];
+ $("#progressBody").innerHTML=`<div class="grid g2">${skills.map(sk=>{const a=bySkill[sk]||[];const m=avg(a);
+  return `<div class="card"><div class="row between"><h3>${sk}</h3><span class="pill">${a.length?a.length+" attempt(s)":"not started"}</span></div>
+  <div class="stat">${m===null?"—":m+"%"}</div><div class="bar"><i style="width:${m||0}%"></i></div>
+  <p>${m===null?"Complete a practice set to see your average.":m>=80?"CLB 9–10 pace — maintain under strict timing.":m>=60?"Approaching CLB 9 — review explanations carefully.":"Build the basics, then re-test."}</p></div>`}).join("")}</div>
+ <div class="card mt"><h3>Session log</h3>${state.scores.length?
+  state.scores.map(s=>`<p>• <strong>${s.skill}</strong> — ${esc(s.label)}: ${s.pct}%</p>`).join("")+
+  `<p>• Writing drafts analysed: ${state.writing} · Speaking recordings: ${state.speaking}</p>`
+  :"<p>No scores yet. Start with Listening Part 1.</p>"}</div>`}
+$("#downloadProgress").addEventListener("click",()=>{const txt="Jayaraj CELPIP — progress\n"+
+ state.scores.map(s=>`${s.skill} | ${s.label} | ${s.pct}%`).join("\n")+
+ `\nWriting drafts: ${state.writing}\nSpeaking recordings: ${state.speaking}`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+ a.download="celpip-progress.txt";a.click()});
+$("#resetProgress").addEventListener("click",()=>{state.scores=[];state.done.clear();state.writing=0;state.speaking=0;renderProgress();updateDash()});
+function updateDash(){const d=$("#d-done");if(!d)return;
+ d.textContent=state.done.size;
+ const m=avg(state.scores.map(s=>s.pct));$("#d-avg").textContent=m===null?"—":m+"%";
+ $("#d-write").textContent=state.writing;$("#d-speak").textContent=state.speaking}
+
+/* ---------- search ---------- */
+const INDEX=[];
+NAV.forEach(([id,label])=>INDEX.push({label:label.replace(/^\S+\s/,""),view:id}));
+LISTENING.forEach(s=>INDEX.push({label:"Listening Part "+s.part+" — "+s.title,view:"listening",anchor:"listen-"+s.part}));
+READING.forEach(s=>INDEX.push({label:"Reading Part "+s.part+" — "+s.title,view:"reading",anchor:"read-"+s.part}));
+SPEAKING.forEach(t=>INDEX.push({label:"Speaking Task "+t.n+" — "+t.title,view:"speaking",anchor:"speak-"+t.n}));
+WRITING.email.concat(WRITING.survey).forEach(w=>INDEX.push({label:w.t,view:"writing"}));
+VOCAB.forEach(v=>INDEX.push({label:"Vocabulary: "+v[0]+" — "+v[2],view:"templates"}));
+["CLB 9","CLB 10","level descriptors","mock test","email template","survey template","note template","strategies"].forEach(k=>
+ INDEX.push({label:k,view:k.includes("mock")?"mock":k.includes("template")?"templates":k.includes("strateg")?"dashboard":"levels"}));
+$("#search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const box=$("#searchResults");
+ if(q.length<2){box.innerHTML="";return}
+ const hits=INDEX.filter(x=>x.label.toLowerCase().includes(q)).slice(0,8);
+ box.innerHTML=hits.length?hits.map((h,i)=>`<button data-hit="${i}">${esc(h.label)}</button>`).join(""):`<button disabled>No matches</button>`;
+ box.querySelectorAll("[data-hit]").forEach(b=>b.addEventListener("click",()=>{const h=hits[+b.dataset.hit];
+  show(h.view);box.innerHTML="";$("#search").value="";
+  if(h.anchor)setTimeout(()=>{const el=document.getElementById(h.anchor);if(el)el.scrollIntoView({behavior:"smooth"})},60)}))});
+
+M.insertAdjacentHTML("beforeend",`<footer>Original practice material in the CELPIP-General format, made for Jayaraj’s CLB 9–10+ preparation. CELPIP is a trademark of its owner; this is an independent study aid, not an official test.</footer>`);
+show("dashboard");
+</script>
+</body>
+</html>
